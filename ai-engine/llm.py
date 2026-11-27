@@ -15,13 +15,20 @@ class OllamaLLM:
     def __init__(self, model: str | None = None, host: str | None = None, timeout: float = 120):
         from ollama import Client
 
-        self.model = model or os.getenv("OLLAMA_MODEL", "qwen2.5")
+        self.model = model or os.getenv("OLLAMA_MODEL", "llama3.1")
         self.name = f"ollama:{self.model}"
         self._client = Client(host=host or os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"), timeout=timeout)
 
     def chat(self, messages: list[dict]) -> str:
-        resp = self._client.chat(model=self.model, messages=messages,
-                                 options={"temperature": 0, "num_ctx": 8192})
+        opts = {"temperature": 0, "num_ctx": 8192}
+        try:
+            # Reasoning models (gemma4, qwen3.x) would otherwise think first: slower, and the
+            # answer only has to restate the sources.
+            resp = self._client.chat(model=self.model, messages=messages, options=opts, think=False)
+        except Exception as e:  # older models / servers that do not know the flag
+            if "think" not in str(e).lower():
+                raise
+            resp = self._client.chat(model=self.model, messages=messages, options=opts)
         return resp["message"]["content"]
 
 

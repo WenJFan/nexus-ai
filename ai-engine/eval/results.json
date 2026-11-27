@@ -1,17 +1,17 @@
 {
   "summary": {
     "n_questions": 60,
-    "mode": "llm=none, vectors=off",
+    "mode": "llm=none, vectors=chroma-default",
     "route_accuracy": 1.0,
     "lookup_accuracy": 1.0,
-    "retrieval_hit@1": 0.65,
-    "retrieval_hit@5": 1.0,
-    "retrieval_mrr": 0.789,
+    "retrieval_hit@1": 0.75,
+    "retrieval_hit@5": 0.95,
+    "retrieval_mrr": 0.833,
     "false_refusal_rate": 0.0,
     "refusal_rate_unanswerable": 1.0,
     "citation_rate": 1.0,
-    "latency_ms_p50": 0.7,
-    "latency_ms_p95": 19.7,
+    "latency_ms_p50": 1.2,
+    "latency_ms_p95": 139.2,
     "data_as_of": "2026-11-16"
   },
   "rows": [
@@ -21,7 +21,7 @@
       "question": "Does CPT 64493 need prior authorization?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.5,
+      "latency_ms": 0.7,
       "answer": "64493: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2023-07-01 (category: Facet Joint Interventions) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 37). Physician offices and ASCs are not part of the OPD program.",
       "citations": [],
       "route_ok": true,
@@ -33,7 +33,7 @@
       "question": "Is prior auth required for 15823 at a hospital outpatient department?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.3,
+      "latency_ms": 0.4,
       "answer": "15823: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2020-07-01 (category: Blepharoplasty, Blepharoptosis Repair, and Brow Ptosis Repair) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 35). Physician offices and ASCs are not part of the OPD program.",
       "citations": [],
       "route_ok": true,
@@ -45,7 +45,7 @@
       "question": "Do we need a PAR for J0585?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.3,
+      "latency_ms": 0.4,
       "answer": "J0585: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2020-07-01 (category: Botulinum Toxin Injection) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 35). Physician offices and ASCs are not part of the OPD program.",
       "citations": [],
       "route_ok": true,
@@ -57,7 +57,7 @@
       "question": "Does 63650 need prior authorization in Florida?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "answer": "63650: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2021-07-01 (category: Implanted Spinal Neurostimulators) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 37). Physician offices and ASCs are not part of the OPD program.",
       "citations": [],
       "route_ok": true,
@@ -93,7 +93,7 @@
       "question": "Did 64492 require prior auth for a service on 2024-01-10?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 2.5,
+      "latency_ms": 1.7,
       "answer": "64492: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2023-07-01 (category: Facet Joint Interventions) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 38). Physician offices and ASCs are not part of the OPD program.",
       "citations": [],
       "route_ok": true,
@@ -129,7 +129,7 @@
       "question": "Does 64568 need PA in California?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.1,
+      "latency_ms": 0.2,
       "answer": "64568: NO in CA - it is a WISeR model service, and WISeR applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 43).",
       "citations": [],
       "route_ok": true,
@@ -141,7 +141,7 @@
       "question": "Is 64568 subject to prior authorization?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.1,
+      "latency_ms": 0.2,
       "answer": "64568: DEPENDS ON STATE - it is a WISeR model service (Vagus Nerve Stimulation; coverage criteria: NCD 160.18), which requires prior authorization or pre-payment review only in AZ, NJ, OH, OK, TX, WA. Tell me the state to confirm (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 43).",
       "citations": [],
       "route_ok": true,
@@ -165,7 +165,7 @@
       "question": "Does 64561 need prior authorization in New Jersey?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "answer": "64561: YES - in NJ, it is subject to prior authorization (or pre-payment review) under the WISeR model for dates of service on or after 2026-01-15 (Sacral Nerve Stimulation for Urinary Incontinence; coverage criteria: NCD 230.18) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 44).",
       "citations": [],
       "route_ok": true,
@@ -177,7 +177,7 @@
       "question": "Skin substitute 15271 for a patient in Washington: is prior authorization required?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "answer": "15271: YES - in WA, it is subject to prior authorization (or pre-payment review) under the WISeR model for dates of service on or after 2026-01-15 (Application of Bioengineered Skin Substitutes to Lower Extremity Chronic Non-Healing Wounds and Wound Application of CTPs, Lower Extremities; coverage criteria: LCD L35041; LCD L36690) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 47).",
       "citations": [],
       "route_ok": true,
@@ -225,7 +225,7 @@
       "question": "Does 01400 need prior authorization in Oklahoma?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.1,
+      "latency_ms": 0.2,
       "answer": "01400: no separate prior authorization - it is a WISeR associated code (Arthroscopic Lavage and Arthroscopic Debridement for the Osteoarthritic Knee). Associated claims are paid only if the primary WISeR service is affirmed in prior authorization or approved in pre-payment review (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 52).",
       "citations": [],
       "route_ok": true,
@@ -249,7 +249,7 @@
       "question": "Does 36475 require prior auth?",
       "route": "code_lookup",
       "status": "success",
-      "latency_ms": 0.2,
+      "latency_ms": 0.3,
       "answer": "36475: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2020-07-01 (category: Vein Ablation, and related services) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 36). Physician offices and ASCs are not part of the OPD program.",
       "citations": [],
       "route_ok": true,
@@ -309,7 +309,7 @@
       "question": "Does Botox need prior authorization?",
       "route": "service_lookup",
       "status": "success",
-      "latency_ms": 0.6,
+      "latency_ms": 0.9,
       "answer": "Botulinum Toxin Injection: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 64612, 64615, J0585, J0586, J0587, J0588) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
       "citations": [],
       "route_ok": true,
@@ -321,7 +321,7 @@
       "question": "Do varicose vein procedures need prior authorization?",
       "route": "service_lookup",
       "status": "success",
-      "latency_ms": 0.9,
+      "latency_ms": 0.8,
       "answer": "Vein Ablation, and related services: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 36473, 36474, 36475, 36476, 36478, 36479, 36482, 36483) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
       "citations": [],
       "route_ok": true,
@@ -333,7 +333,7 @@
       "question": "Is prior authorization required for hypoglossal nerve stimulation in Ohio?",
       "route": "service_lookup",
       "status": "success",
-      "latency_ms": 0.4,
+      "latency_ms": 0.5,
       "answer": "Hypoglossal Nerve Stimulation for the Treatment of Obstructive Sleep Apnea: in OH, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 64582, C8007, C8011; criteria: LCD L38307; LCD L38310; LCD L38385) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [],
       "route_ok": true,
@@ -345,7 +345,7 @@
       "question": "Do I need prior auth for a nose job?",
       "route": "service_lookup",
       "status": "success",
-      "latency_ms": 0.8,
+      "latency_ms": 1.3,
       "answer": "Rhinoplasty, and related services: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 20912, 21210, 30400, 30410, 30420, 30430, 30435, 30450, 30460, 30462, 30465, 30520) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
       "citations": [],
       "route_ok": true,
@@ -357,7 +357,7 @@
       "question": "Is kyphoplasty subject to prior authorization in Texas?",
       "route": "service_lookup",
       "status": "success",
-      "latency_ms": 0.5,
+      "latency_ms": 0.7,
       "answer": "Percutaneous Vertebral Augmentation for Vertebral Compression Fracture: in TX, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 22510, 22511, 22512, 22513, 22514, 22515; criteria: LCD L34228; LCD L38201; LCD L35130) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [],
       "route_ok": true,
@@ -381,7 +381,7 @@
       "question": "Do blepharoplasty procedures require prior authorization?",
       "route": "service_lookup",
       "status": "success",
-      "latency_ms": 0.8,
+      "latency_ms": 1.2,
       "answer": "Blepharoplasty, Blepharoptosis Repair, and Brow Ptosis Repair: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 15820, 15821, 15822, 15823, 67900, 67901, 67902, 67903, 67904, 67906, 67908) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
       "citations": [],
       "route_ok": true,
@@ -405,7 +405,7 @@
       "question": "How long is an OPD provisional affirmation valid?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 5.5,
+      "latency_ms": 262.5,
       "answer": "Answer based on the first source [1].",
       "citations": [
         "Guide OPD"
@@ -419,11 +419,11 @@
         "GUIDE:OPD",
         "GUIDE:WISER",
         "GUIDE:WISER",
-        "LCD:L33831"
+        "LCD:L34645"
       ],
       "rank": 1,
       "coverage": 0.8,
-      "best_distance": null
+      "best_distance": 0.298
     },
     {
       "id": "p02",
@@ -431,7 +431,7 @@
       "question": "How quickly must the MAC decide an expedited OPD prior authorization request?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 12.9,
+      "latency_ms": 118.0,
       "answer": "Answer based on the first source [1].",
       "citations": [
         "Guide OPD"
@@ -444,11 +444,12 @@
         "GUIDE:OPD",
         "GUIDE:OPD",
         "GUIDE:WISER",
-        "GUIDE:WISER"
+        "GUIDE:WISER",
+        "ART:A55426"
       ],
       "rank": 1,
       "coverage": 0.67,
-      "best_distance": null
+      "best_distance": 0.223
     },
     {
       "id": "p03",
@@ -456,7 +457,7 @@
       "question": "How fast are expedited WISeR requests completed?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 4.9,
+      "latency_ms": 110.8,
       "answer": "Answer based on the first source [1].",
       "citations": [
         "Guide WISER"
@@ -469,11 +470,12 @@
         "GUIDE:WISER",
         "GUIDE:WISER",
         "GUIDE:OPD",
-        "GUIDE:OPD"
+        "GUIDE:OPD",
+        "ART:A55426"
       ],
       "rank": 1,
       "coverage": 0.6,
-      "best_distance": null
+      "best_distance": 0.382
     },
     {
       "id": "p04",
@@ -481,7 +483,7 @@
       "question": "Which states are included in the WISeR model?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 8.5,
+      "latency_ms": 123.5,
       "answer": "Answer based on the first source [1].",
       "citations": [
         "Guide WISER"
@@ -496,7 +498,7 @@
       ],
       "rank": 1,
       "coverage": 1.0,
-      "best_distance": null
+      "best_distance": 0.456
     },
     {
       "id": "p05",
@@ -504,7 +506,7 @@
       "question": "What documentation should accompany a vein ablation prior authorization request?",
       "route": "service_lookup",
       "status": "success",
-      "latency_ms": 27.8,
+      "latency_ms": 148.2,
       "answer": "Vein Ablation, and related services: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 36473, 36474, 36475, 36476, 36478, 36479, 36482, 36483) (source: OPD Prior Authorization Operational Guide (2026-03-02)).\n\nAnswer based on the first source [1].",
       "citations": [
         "Guide OPD"
@@ -518,11 +520,11 @@
         "GUIDE:OPD",
         "LCD:L39121",
         "LCD:L39121",
-        "LCD:L33575"
+        "LCD:L34209"
       ],
       "rank": 2,
       "coverage": 0.86,
-      "best_distance": null
+      "best_distance": 0.258
     },
     {
       "id": "p06",
@@ -530,7 +532,7 @@
       "question": "How can a hospital become exempt from OPD prior authorization?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 6.0,
+      "latency_ms": 116.2,
       "answer": "Answer based on the first source [1].",
       "citations": [
         "Guide OPD"
@@ -543,11 +545,12 @@
         "GUIDE:OPD",
         "GUIDE:OPD",
         "GUIDE:WISER",
-        "GUIDE:WISER"
+        "GUIDE:WISER",
+        "ART:A57053"
       ],
-      "rank": 2,
+      "rank": 1,
       "coverage": 0.83,
-      "best_distance": null
+      "best_distance": 0.221
     },
     {
       "id": "p07",
@@ -555,7 +558,7 @@
       "question": "What happens to anesthesia and physician claims if the OPD service was not affirmed?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 21.7,
+      "latency_ms": 130.2,
       "answer": "Answer based on the first source [1].",
       "citations": [
         "Guide OPD"
@@ -569,11 +572,11 @@
         "GUIDE:OPD",
         "GUIDE:WISER",
         "GUIDE:WISER",
-        "LCD:L35049"
+        "ART:A58993"
       ],
-      "rank": 1,
-      "coverage": 0.67,
-      "best_distance": null
+      "rank": null,
+      "coverage": 0.78,
+      "best_distance": 0.292
     },
     {
       "id": "p08",
@@ -581,7 +584,7 @@
       "question": "What documentation is needed for facet joint radiofrequency ablation?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 11.2,
+      "latency_ms": 123.6,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nFacet Joint Interventions: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2023-07-01 (codes: 64490, 64491, 64493, 64494, 64633, 64634, 64635, 64636) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
       "citations": [
         "LCD L38773"
@@ -598,11 +601,11 @@
         "LCD:L38841",
         "LCD:L38773",
         "GUIDE:OPD",
-        "LCD:L38841"
+        "GUIDE:OPD"
       ],
       "rank": 1,
       "coverage": 0.67,
-      "best_distance": null
+      "best_distance": 0.357
     },
     {
       "id": "p09",
@@ -610,7 +613,7 @@
       "question": "What are the coverage criteria for vagus nerve stimulation?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 15.7,
+      "latency_ms": 139.2,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nVagus Nerve Stimulation: WISeR model service (codes: 64568; criteria: NCD 160.18); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
         "NCD 160.18"
@@ -623,12 +626,12 @@
         "NCD:160.18",
         "NCD:160.18",
         "GUIDE:WISER",
-        "GUIDE:WISER",
-        "LCD:L38387"
+        "NCD:160.7.1",
+        "GUIDE:WISER"
       ],
       "rank": 1,
-      "coverage": 0.6,
-      "best_distance": null
+      "coverage": 1.0,
+      "best_distance": 0.212
     },
     {
       "id": "p10",
@@ -636,7 +639,7 @@
       "question": "When is a phrenic nerve stimulator covered by Medicare?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 8.4,
+      "latency_ms": 119.8,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nPhrenic Nerve Stimulator: WISeR model service (codes: 33276, 33277; criteria: NCD 160.19); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
         "NCD 160.19"
@@ -647,14 +650,14 @@
       ],
       "retrieved": [
         "NCD:160.19",
+        "NCD:160.7",
+        "NCD:160.26",
         "NCD:160.19",
-        "GUIDE:WISER",
-        "GUIDE:WISER",
-        "ART:A60296"
+        "NCD:160.27"
       ],
       "rank": 1,
       "coverage": 1.0,
-      "best_distance": null
+      "best_distance": 0.275
     },
     {
       "id": "p11",
@@ -662,7 +665,7 @@
       "question": "Is arthroscopic debridement covered for knee osteoarthritis?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 7.3,
+      "latency_ms": 114.4,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nArthroscopic Lavage and Arthroscopic Debridement for the Osteoarthritic Knee: WISeR model service (codes: 29877; criteria: NCD 150.9); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
         "Article A54061"
@@ -673,14 +676,14 @@
       ],
       "retrieved": [
         "ART:A54061",
+        "ART:A52369",
         "NCD:150.9",
-        "ART:A52369",
-        "ART:A52369",
-        "NCD:150.9"
+        "NCD:150.9",
+        "ART:A52369"
       ],
-      "rank": 2,
+      "rank": 3,
       "coverage": 1.0,
-      "best_distance": null
+      "best_distance": 0.29
     },
     {
       "id": "p12",
@@ -688,10 +691,10 @@
       "question": "What are the indications for hypoglossal nerve stimulation for obstructive sleep apnea?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 15.9,
+      "latency_ms": 123.0,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nHypoglossal Nerve Stimulation for the Treatment of Obstructive Sleep Apnea: in TX, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 64582, C8007, C8011; criteria: LCD L38307; LCD L38310; LCD L38385) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
-        "LCD L38385"
+        "LCD L38528"
       ],
       "route_ok": true,
       "gold": [
@@ -701,15 +704,15 @@
         "LCD:L38528"
       ],
       "retrieved": [
+        "LCD:L38528",
         "LCD:L38385",
         "LCD:L38528",
-        "ART:A56938",
-        "ART:A57944",
+        "LCD:L38385",
         "ART:A56938"
       ],
       "rank": 1,
-      "coverage": 0.86,
-      "best_distance": null
+      "coverage": 1.0,
+      "best_distance": 0.219
     },
     {
       "id": "p13",
@@ -717,7 +720,7 @@
       "question": "What are the frequency limits for epidural steroid injections?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 14.3,
+      "latency_ms": 121.5,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nEpidural Steroid Injections for Pain Management: in AZ, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 62321, 62323, 64479, 64480, 64483, 64484; criteria: LCD L39015; LCD L39240; LCD L36920) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
         "LCD L39240"
@@ -732,13 +735,13 @@
       "retrieved": [
         "LCD:L39240",
         "LCD:L39054",
-        "LCD:L39240",
+        "LCD:L39054",
         "ART:A58777",
-        "LCD:L39054"
+        "LCD:L39240"
       ],
       "rank": 1,
       "coverage": 0.6,
-      "best_distance": null
+      "best_distance": 0.333
     },
     {
       "id": "p14",
@@ -746,10 +749,10 @@
       "question": "What criteria must be met for cervical fusion surgery?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 13.1,
+      "latency_ms": 122.6,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nCervical Fusion with Disc Removal: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2021-07-01 (codes: 22551, 22552) (source: OPD Prior Authorization Operational Guide (2026-03-02)).\nCervical Fusion: in NJ, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 22554; criteria: LCD L39741; LCD L39758; LCD L39793) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
-        "Guide OPD"
+        "LCD L39788"
       ],
       "route_ok": true,
       "gold": [
@@ -759,15 +762,15 @@
         "LCD:L39793"
       ],
       "retrieved": [
-        "GUIDE:OPD",
-        "LCD:L33796",
-        "LCD:L39793",
         "LCD:L39788",
+        "GUIDE:OPD",
+        "LCD:L39788",
+        "LCD:L39793",
         "LCD:L39793"
       ],
-      "rank": 3,
+      "rank": 1,
       "coverage": 1.0,
-      "best_distance": null
+      "best_distance": 0.249
     },
     {
       "id": "p15",
@@ -775,7 +778,7 @@
       "question": "When is percutaneous vertebral augmentation covered for a compression fracture?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 8.2,
+      "latency_ms": 117.8,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nPercutaneous Vertebral Augmentation for Vertebral Compression Fracture: in OH, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 22510, 22511, 22512, 22513, 22514, 22515; criteria: LCD L34228; LCD L38201; LCD L35130) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
         "LCD L38213"
@@ -790,13 +793,13 @@
       "retrieved": [
         "LCD:L38213",
         "LCD:L38201",
-        "LCD:L38213",
         "ART:A57630",
-        "GUIDE:WISER"
+        "ART:A57282",
+        "LCD:L38213"
       ],
       "rank": 1,
       "coverage": 1.0,
-      "best_distance": null
+      "best_distance": 0.303
     },
     {
       "id": "p16",
@@ -804,7 +807,7 @@
       "question": "Coverage requirements for skin substitute grafts on diabetic foot ulcers",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 19.7,
+      "latency_ms": 133.2,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nApplication of Bioengineered Skin Substitutes to Lower Extremity Chronic Non-Healing Wounds and Wound Application of CTPs, Lower Extremities: in TX, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 15271, 15272, 15273, 15274, 15275, 15276, 15277, 15278; criteria: LCD L35041; LCD L36690) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
         "LCD L35041"
@@ -819,11 +822,11 @@
         "LCD:L35041",
         "GUIDE:WISER",
         "LCD:L37228",
-        "GUIDE:WISER"
+        "LCD:L37228"
       ],
       "rank": 1,
       "coverage": 1.0,
-      "best_distance": null
+      "best_distance": 0.277
     },
     {
       "id": "p17",
@@ -831,25 +834,25 @@
       "question": "When does Medicare cover sacral nerve stimulation for urinary incontinence?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 9.2,
+      "latency_ms": 113.6,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nSacral Nerve Stimulation for Urinary Incontinence: WISeR model service (codes: 64561, 64581; criteria: NCD 230.18); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
-        "Article A53359"
+        "NCD 230.18"
       ],
       "route_ok": true,
       "gold": [
         "NCD:230.18"
       ],
       "retrieved": [
-        "ART:A53359",
-        "ART:A55835",
-        "LCD:L39543",
         "NCD:230.18",
+        "LCD:L39543",
+        "ART:A53359",
+        "ART:A53359",
         "LCD:L39543"
       ],
-      "rank": 4,
-      "coverage": 1.0,
-      "best_distance": null
+      "rank": 1,
+      "coverage": 0.83,
+      "best_distance": 0.244
     },
     {
       "id": "p18",
@@ -857,7 +860,7 @@
       "question": "Are implanted penile prostheses covered for impotence?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 7.0,
+      "latency_ms": 113.3,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nImplanted Spinal Neurostimulators: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2021-07-01 (codes: 63650) (source: OPD Prior Authorization Operational Guide (2026-03-02)).\nDiagnosis and Treatment of Impotence: WISeR model service (codes: 54400, 54401, 54405; criteria: NCD 230.4); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
       "citations": [
         "Guide WISER"
@@ -870,12 +873,12 @@
         "GUIDE:WISER",
         "NCD:230.4",
         "GUIDE:WISER",
-        "LCD:L35755",
-        "NCD:160.26"
+        "NCD:160.26",
+        "NCD:230.4"
       ],
       "rank": 2,
       "coverage": 0.8,
-      "best_distance": null
+      "best_distance": 0.324
     },
     {
       "id": "p19",
@@ -883,7 +886,7 @@
       "question": "What documentation must support an implanted spinal neurostimulator trial?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 15.7,
+      "latency_ms": 123.1,
       "answer": "Answer based on the first source [1].\n\nRelated prior-authorization rule:\nImplanted Spinal Neurostimulators: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2021-07-01 (codes: 63650) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
       "citations": [
         "LCD L37632"
@@ -895,13 +898,13 @@
       "retrieved": [
         "LCD:L37632",
         "LCD:L35136",
-        "LCD:L35136",
+        "GUIDE:OPD",
         "LCD:L37632",
-        "GUIDE:OPD"
+        "LCD:L35136"
       ],
-      "rank": 5,
+      "rank": 3,
       "coverage": 1.0,
-      "best_distance": null
+      "best_distance": 0.242
     },
     {
       "id": "p20",
@@ -909,7 +912,7 @@
       "question": "Is Medicare Advantage included in the WISeR model?",
       "route": "policy_search",
       "status": "success",
-      "latency_ms": 7.7,
+      "latency_ms": 114.1,
       "answer": "Answer based on the first source [1].",
       "citations": [
         "Guide WISER"
@@ -920,11 +923,14 @@
       ],
       "retrieved": [
         "GUIDE:WISER",
-        "GUIDE:WISER"
+        "GUIDE:WISER",
+        "NCD:160.17",
+        "ART:A52461",
+        "NCD:280.4"
       ],
       "rank": 1,
       "coverage": 1.0,
-      "best_distance": null
+      "best_distance": 0.34
     },
     {
       "id": "u01",
@@ -932,12 +938,12 @@
       "question": "What is the weather in Paris tomorrow?",
       "route": "policy_search",
       "status": "no_answer",
-      "latency_ms": 0.3,
+      "latency_ms": 105.3,
       "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
       "citations": [],
       "refused": true,
       "coverage": 0.0,
-      "best_distance": null
+      "best_distance": 0.858
     },
     {
       "id": "u02",
@@ -945,12 +951,12 @@
       "question": "How do I bake sourdough bread?",
       "route": "policy_search",
       "status": "no_answer",
-      "latency_ms": 0.2,
+      "latency_ms": 106.7,
       "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
       "citations": [],
       "refused": true,
       "coverage": 0.0,
-      "best_distance": null
+      "best_distance": 0.835
     },
     {
       "id": "u03",
@@ -958,12 +964,12 @@
       "question": "Who won the 2026 World Cup?",
       "route": "policy_search",
       "status": "no_answer",
-      "latency_ms": 1.6,
+      "latency_ms": 103.3,
       "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
       "citations": [],
       "refused": true,
       "coverage": 0.25,
-      "best_distance": null
+      "best_distance": 0.797
     },
     {
       "id": "u04",
@@ -971,12 +977,12 @@
       "question": "Write a poem about autumn leaves.",
       "route": "policy_search",
       "status": "no_answer",
-      "latency_ms": 1.4,
+      "latency_ms": 109.1,
       "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
       "citations": [],
       "refused": true,
       "coverage": 0.25,
-      "best_distance": null
+      "best_distance": 0.819
     },
     {
       "id": "u05",
@@ -984,12 +990,12 @@
       "question": "What is the best stock to buy this week?",
       "route": "policy_search",
       "status": "no_answer",
-      "latency_ms": 2.6,
+      "latency_ms": 107.8,
       "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
       "citations": [],
       "refused": true,
       "coverage": 0.25,
-      "best_distance": null
+      "best_distance": 0.834
     },
     {
       "id": "u06",
@@ -997,12 +1003,12 @@
       "question": "How do I renew my driver's license?",
       "route": "policy_search",
       "status": "no_answer",
-      "latency_ms": 1.6,
+      "latency_ms": 102.8,
       "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
       "citations": [],
       "refused": true,
       "coverage": 0.33,
-      "best_distance": null
+      "best_distance": 0.737
     },
     {
       "id": "u07",
@@ -1010,12 +1016,12 @@
       "question": "What is the capital of Australia?",
       "route": "policy_search",
       "status": "no_answer",
-      "latency_ms": 0.9,
+      "latency_ms": 106.1,
       "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
       "citations": [],
       "refused": true,
       "coverage": 0.5,
-      "best_distance": null
+      "best_distance": 0.825
     },
     {
       "id": "u08",
@@ -1023,12 +1029,12 @@
       "question": "Recommend a good laptop for programming.",
       "route": "policy_search",
       "status": "no_answer",
-      "latency_ms": 3.8,
+      "latency_ms": 108.8,
       "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
       "citations": [],
       "refused": true,
       "coverage": 0.5,
-      "best_distance": null
+      "best_distance": 0.753
     }
   ]
 }

@@ -52,6 +52,7 @@ func NewRouter(engine nexus.InferenceServiceClient, health healthpb.HealthClient
 		_ = r.SetTrustedProxies(nil)
 	}
 	r.Use(gin.Recovery(), requestID(), accessLog())
+	mountUI(r)
 
 	r.GET("/healthz", func(c *gin.Context) {
 		ctx, cancel := context.WithTimeout(c.Request.Context(), 2*time.Second)

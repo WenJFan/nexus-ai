@@ -179,3 +179,20 @@ def test_search_caps_chunks_per_document(env):
     hits = s.search("facet joint block pain record documentation", k=10, max_per_doc=1)
     keys = [h["doc_key"] for h in hits]
     assert len(keys) == len(set(keys))
+
+
+def test_focus_rereads_the_top_document(env):
+    _load_all(env)
+    build_index.main(["--embedder", "hash", "--db", str(env["db"]), "--chroma-dir", str(env["chroma"]),
+                      "--chunk-words", "12", "--overlap", "0"])
+    s = CoverageSearch(env["db"], env["chroma"])
+    q = "facet joint block pain record documentation"
+    hits = s.search(q, k=4, max_per_doc=1)
+    top_doc = hits[0]["doc_key"]
+    focused = s.focus(q, hits, k=4, top_docs=1, per_doc=3)
+    from_top = [h for h in focused if h["doc_key"] == top_doc]
+    n_top_chunks = s.conn.execute("SELECT COUNT(*) FROM chunks WHERE doc_key=?", (top_doc,)).fetchone()[0]
+    assert len(from_top) == min(3, n_top_chunks) > 1          # more than max_per_doc=1 from the top doc
+    assert focused[:len(from_top)] == from_top                 # and they come first
+    assert len({h["chunk_id"] for h in focused}) == len(focused) <= 4 + 3
+    assert {h["doc_key"] for h in hits[1:]} - {top_doc} <= {h["doc_key"] for h in focused}

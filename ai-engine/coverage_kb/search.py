@@ -40,6 +40,7 @@ class CoverageSearch:
                  conn=None, collection=None, embedder=None):
         self.conn = conn or connect(db or DB_PATH)
         self.collection, self.embedder = collection, embedder
+        self._last_query: tuple[str, list[float]] | None = None
         self.meta = dict(self.conn.execute("SELECT key, value FROM meta").fetchall())
         if use_vectors and self.collection is None and self.meta.get("embedder"):
             self.collection, self.embedder = open_vector_index(chroma_dir, self.meta)
@@ -60,16 +61,23 @@ class CoverageSearch:
             ).fetchall()
         return [r[0] for r in rows]
 
-    def _dense(self, query: str, n: int, doc_keys: list[str] | None) -> tuple[list[str], dict[str, float]]:
+    def _dense(self, query: str, n: int, doc_keys: list[str] | None,
+               qvec: list[float] | None = None) -> tuple[list[str], dict[str, float]]:
         if not self.collection:
             return [], {}
-        kwargs = {"query_embeddings": [self.embedder.embed_query(query)], "n_results": n}
+        kwargs = {"query_embeddings": [qvec or self._embed(query)], "n_results": n}
         if doc_keys:
             kwargs["where"] = {"doc_key": {"$in": list(doc_keys)}}
         res = self.collection.query(**kwargs)
         ids = res["ids"][0]
         dists = res.get("distances") or [[None] * len(ids)]
         return ids, {i: d for i, d in zip(ids, dists[0]) if d is not None}
+
+    def _embed(self, query: str) -> list[float]:
+        # One instance per thread, so a one-entry cache is safe; focus() re-queries with the same text.
+        if self._last_query is None or self._last_query[0] != query:
+            self._last_query = (query, self.embedder.embed_query(query))
+        return self._last_query[1]
 
     def _allowed(self, chunk_ids: list[str], state: str | None, doc_types: list[str] | None) -> set[str]:
         if not chunk_ids:
@@ -91,9 +99,10 @@ class CoverageSearch:
 
     # -- public API -----------------------------------------------------------
     def search(self, query: str, k: int = 5, state: str | None = None, doc_types: list[str] | None = None,
-               candidates: int = 50, max_per_doc: int = 2, doc_keys: list[str] | None = None) -> list[dict]:
+               candidates: int = 50, max_per_doc: int = 2, doc_keys: list[str] | None = None,
+               qvec: list[float] | None = None) -> list[dict]:
         kw = self._keyword(query, candidates, doc_keys)
-        dn, dist = self._dense(query, candidates, doc_keys)
+        dn, dist = self._dense(query, candidates, doc_keys, qvec)
         allowed = self._allowed(list(dict.fromkeys(kw + dn)), state, doc_types)
         scores: dict[str, float] = {}
         for ranked in (kw, dn):
@@ -125,6 +134,33 @@ class CoverageSearch:
             d.update(score=round(scores[cid], 5), in_keyword=cid in kw_set, in_vector=cid in dn_set,
                      distance=dist.get(cid))
             out.append(d)
+        return out
+
+
+    def focus(self, query: str, hits: list[dict], k: int, state: str | None = None,
+              top_docs: int = 2, per_doc: int = 5) -> list[dict]:
+        """Second pass inside the best documents.
+
+        The first pass usually finds the right LCD or guide, but a long document has many similar
+        passages and the one holding the numeric criteria (an AHI range, "4 sessions per rolling
+        12 months") often ranks below the others and is cut by max_per_doc. Re-ranking only that
+        document's passages against the question brings it back. Other documents keep their
+        first-pass passages after these, up to k + per_doc passages in total."""
+        docs = list(dict.fromkeys(h["doc_key"] for h in hits))[:top_docs]
+        if not docs:
+            return hits
+        qvec = self._embed(query) if self.collection else None
+        out: list[dict] = []
+        for d in docs:
+            inner = self.search(query, k=per_doc, state=state, doc_keys=[d], max_per_doc=per_doc, qvec=qvec)
+            out += inner or [h for h in hits if h["doc_key"] == d]
+        seen = {h["chunk_id"] for h in out}
+        for h in hits:
+            if len(out) >= k + per_doc:
+                break
+            if h["doc_key"] not in docs and h["chunk_id"] not in seen:
+                out.append(h)
+                seen.add(h["chunk_id"])
         return out
 
 

@@ -87,16 +87,19 @@ def _word_match(a: str, b: str) -> bool:
 
 class PriorAuthAssistant:
     def __init__(self, llm, store=None, db_path: Path = DB_PATH, chroma_dir: Path = CHROMA_DIR,
-                 use_vectors: bool = True, k: int = 5, min_coverage: float = 0.6, max_distance: float = 0.6):
+                 use_vectors: bool = True, k: int = 5, min_coverage: float = 0.6, max_distance: float = 0.6,
+                 focus_docs: int = 2, focus_passages: int = 5):
         self.llm, self.store = llm, store
         self.db_path, self.k = Path(db_path), k
+        # Second retrieval pass inside the top documents (see CoverageSearch.focus); 0 turns it off.
+        self.focus_docs, self.focus_passages = focus_docs, focus_passages
         self.min_coverage, self.max_distance = min_coverage, max_distance
         self._local = threading.local()
         conn = self._conn()
         self.meta = dict(conn.execute("SELECT key, value FROM meta").fetchall())
         self.data_as_of = self.meta.get("mcd_lcd_data_as_of", "")
         self.version = "|".join([self.data_as_of, self.meta.get("indexed_at", ""), self.meta.get("embedder", ""),
-                                 PROMPT_VERSION, getattr(llm, "name", "")])
+                                 PROMPT_VERSION, getattr(llm, "name", ""), f"focus{focus_docs}x{focus_passages}"])
         self.collection = self.embedder = None
         if use_vectors and self.meta.get("embedder"):
             self.collection, self.embedder = open_vector_index(Path(chroma_dir), self.meta)
@@ -227,7 +230,7 @@ class PriorAuthAssistant:
             return
         if write_cache and ans.status in ("success", "no_answer"):
             self.store.cache_put(write_cache, {k: v for k, v in ans.to_dict().items()
-                                               if k not in ("cached", "latency_ms")})
+                                               if k not in ("cached", "latency_ms", "debug")})
         self.store.append_turn(session_id, question, ans.answer)
         self.store.set_context(session_id, state=ents.state, codes=ents.codes,
                                cats=[f"{c['program']}|{c['category']}" for c in cats])
@@ -303,6 +306,10 @@ class PriorAuthAssistant:
                               f"CPT/HCPCS code, or state, or search the Medicare Coverage Database.")
             return
 
+        if self.focus_docs:
+            hits = kb.focus(question, hits, self.k, state=ents.state,
+                            top_docs=self.focus_docs, per_doc=self.focus_passages)
+        ans.debug["retrieved_text"] = [h["text"] for h in hits]     # what the LLM is given
         sources = [self._source(i, h) for i, h in enumerate(hits, 1)]
         facts = ans.answer if lookup_answered else ""
         reply = self.llm.chat(self._messages(question, ents, sources, facts))

@@ -1,0 +1,1785 @@
+{
+  "summary": {
+    "n_questions": 60,
+    "mode": "llm=ollama, vectors=chroma-default, focus=0x5",
+    "route_accuracy": 1.0,
+    "lookup_accuracy": 1.0,
+    "retrieval_hit@1": 0.75,
+    "retrieval_hit@5": 0.95,
+    "retrieval_mrr": 0.833,
+    "false_refusal_rate": 0.0,
+    "refusal_rate_unanswerable": 1.0,
+    "citation_rate": 1.0,
+    "facts_in_retrieved_context": 0.65,
+    "answer_fact_recall": 0.714,
+    "answer_correct_rate": 0.6,
+    "latency_ms_p50": 1.2,
+    "latency_ms_p95": 2219.0,
+    "latency_ms_by_route": {
+      "code_lookup": {
+        "n": 24,
+        "p50": 0.3,
+        "p95": 0.7
+      },
+      "service_lookup": {
+        "n": 12,
+        "p50": 0.8,
+        "p95": 1740.7
+      },
+      "policy_search": {
+        "n": 36,
+        "p50": 1132.5,
+        "p95": 2817.9
+      }
+    },
+    "llm_answer_latency_ms": {
+      "n": 30,
+      "p50": 1295.9,
+      "p95": 2817.9
+    },
+    "data_as_of": "2026-11-16",
+    "heldout_policy": {
+      "n": 12,
+      "retrieval_hit@5": 0.75,
+      "facts_in_retrieved_context": 0.5,
+      "answer_fact_recall": 0.467,
+      "answer_correct_rate": 0.417
+    }
+  },
+  "rows": [
+    {
+      "id": "c01",
+      "type": "code",
+      "split": "dev",
+      "question": "Does CPT 64493 need prior authorization?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.7,
+      "llm_called": false,
+      "answer": "64493: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2023-07-01 (category: Facet Joint Interventions) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 37). Physician offices and ASCs are not part of the OPD program.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c02",
+      "type": "code",
+      "split": "dev",
+      "question": "Is prior auth required for 15823 at a hospital outpatient department?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.4,
+      "llm_called": false,
+      "answer": "15823: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2020-07-01 (category: Blepharoplasty, Blepharoptosis Repair, and Brow Ptosis Repair) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 35). Physician offices and ASCs are not part of the OPD program.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c03",
+      "type": "code",
+      "split": "dev",
+      "question": "Do we need a PAR for J0585?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.4,
+      "llm_called": false,
+      "answer": "J0585: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2020-07-01 (category: Botulinum Toxin Injection) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 35). Physician offices and ASCs are not part of the OPD program.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c04",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 63650 need prior authorization in Florida?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.3,
+      "llm_called": false,
+      "answer": "63650: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2021-07-01 (category: Implanted Spinal Neurostimulators) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 37). Physician offices and ASCs are not part of the OPD program.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c05",
+      "type": "code",
+      "split": "dev",
+      "question": "prior authorization 22551",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.3,
+      "llm_called": false,
+      "answer": "22551: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2021-07-01 (category: Cervical Fusion with Disc Removal) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 37). Physician offices and ASCs are not part of the OPD program.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c06",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 64492 still need prior authorization?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "64492: no longer requires prior authorization under OPD - it was removed from the list effective 2024-08-16 (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 38).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c07",
+      "type": "code",
+      "split": "dev",
+      "question": "Did 64492 require prior auth for a service on 2024-01-10?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 1.6,
+      "llm_called": false,
+      "answer": "64492: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2023-07-01 (category: Facet Joint Interventions) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 38). Physician offices and ASCs are not part of the OPD program.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c08",
+      "type": "code",
+      "split": "dev",
+      "question": "Do I need prior auth for 99213?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "99213: not on the OPD or WISeR prior-authorization lists loaded here (data as of 2026-11-16), so these programs do not require prior authorization for it. This assistant does not cover Medicare Advantage plans or other prior-authorization programs.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c09",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 64568 require prior authorization in Ohio?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.3,
+      "llm_called": false,
+      "answer": "64568: YES - in OH, it is subject to prior authorization (or pre-payment review) under the WISeR model for dates of service on or after 2026-01-15 (Vagus Nerve Stimulation; coverage criteria: NCD 160.18) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 43).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c10",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 64568 need PA in California?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "64568: NO in CA - it is a WISeR model service, and WISeR applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 43).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c11",
+      "type": "code",
+      "split": "dev",
+      "question": "Is 64568 subject to prior authorization?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "64568: DEPENDS ON STATE - it is a WISeR model service (Vagus Nerve Stimulation; coverage criteria: NCD 160.18), which requires prior authorization or pre-payment review only in AZ, NJ, OH, OK, TX, WA. Tell me the state to confirm (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 43).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c12",
+      "type": "code",
+      "split": "dev",
+      "question": "Knee arthroscopy 29877 in Texas - prior auth needed?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.3,
+      "llm_called": false,
+      "answer": "29877: YES - in TX, it is subject to prior authorization (or pre-payment review) under the WISeR model for dates of service on or after 2026-01-15 (Arthroscopic Lavage and Arthroscopic Debridement for the Osteoarthritic Knee; coverage criteria: NCD 150.9) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 43).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c13",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 64561 need prior authorization in New Jersey?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.4,
+      "llm_called": false,
+      "answer": "64561: YES - in NJ, it is subject to prior authorization (or pre-payment review) under the WISeR model for dates of service on or after 2026-01-15 (Sacral Nerve Stimulation for Urinary Incontinence; coverage criteria: NCD 230.18) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 44).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c14",
+      "type": "code",
+      "split": "dev",
+      "question": "Skin substitute 15271 for a patient in Washington: is prior authorization required?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.3,
+      "llm_called": false,
+      "answer": "15271: YES - in WA, it is subject to prior authorization (or pre-payment review) under the WISeR model for dates of service on or after 2026-01-15 (Application of Bioengineered Skin Substitutes to Lower Extremity Chronic Non-Healing Wounds and Wound Application of CTPs, Lower Extremities; coverage criteria: LCD L35041; LCD L36690) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 47).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c15",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 62321 need prior auth in Arizona?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.3,
+      "llm_called": false,
+      "answer": "62321: YES - in AZ, it is subject to prior authorization (or pre-payment review) under the WISeR model for dates of service on or after 2026-01-15 (Epidural Steroid Injections for Pain Management; coverage criteria: LCD L39015; LCD L39240; LCD L36920) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 45).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c16",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 62321 need prior auth in Florida?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "62321: NO in FL - it is a WISeR model service, and WISeR applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 45).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c17",
+      "type": "code",
+      "split": "dev",
+      "question": "Does anesthesia code 00103 need its own prior authorization?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "00103: no separate prior authorization - it is on the OPD associated codes list (Blepharoplasty, Blepharoptosis Repair, and Brow Ptosis Repair). Associated claims in the hospital outpatient setting are not paid if the related service that required prior authorization is not paid (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 39).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c18",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 01400 need prior authorization in Oklahoma?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "01400: no separate prior authorization - it is a WISeR associated code (Arthroscopic Lavage and Arthroscopic Debridement for the Osteoarthritic Knee). Associated claims are paid only if the primary WISeR service is affirmed in prior authorization or approved in pre-payment review (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 52).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c19",
+      "type": "code",
+      "split": "dev",
+      "question": "Is 64633 on the OPD prior authorization list?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "64633: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2023-07-01 (category: Facet Joint Interventions) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 38). Physician offices and ASCs are not part of the OPD program.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c20",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 36475 require prior auth?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.3,
+      "llm_called": false,
+      "answer": "36475: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2020-07-01 (category: Vein Ablation, and related services) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 36). Physician offices and ASCs are not part of the OPD program.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c21",
+      "type": "code",
+      "split": "dev",
+      "question": "30520 septoplasty - prior authorization in the outpatient department?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.3,
+      "llm_called": false,
+      "answer": "30520: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2020-07-01 (category: Rhinoplasty, and related services) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 36). Physician offices and ASCs are not part of the OPD program.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c22",
+      "type": "code",
+      "split": "dev",
+      "question": "Do 15830 and 64568 need prior auth in Texas?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.3,
+      "llm_called": false,
+      "answer": "15830: YES - requires prior authorization under the OPD program when furnished in a hospital outpatient department, in every state, for dates of service on or after 2020-07-01 (category: Panniculectomy, Excision of Excess Skin and Subcutaneous Tissue (Including Lipectomy), and related services) (source: OPD Prior Authorization Operational Guide (2026-03-02), p. 36). Physician offices and ASCs are not part of the OPD program.\n64568: YES - in TX, it is subject to prior authorization (or pre-payment review) under the WISeR model for dates of service on or after 2026-01-15 (Vagus Nerve Stimulation; coverage criteria: NCD 160.18) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 43).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c23",
+      "type": "code",
+      "split": "dev",
+      "question": "Prior auth for 22514 in New Mexico?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "22514: NO in NM - it is a WISeR model service, and WISeR applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24), p. 45).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "c24",
+      "type": "code",
+      "split": "dev",
+      "question": "Does 0275T need prior authorization?",
+      "route": "code_lookup",
+      "status": "success",
+      "latency_ms": 0.1,
+      "llm_called": false,
+      "answer": "0275T: not on the OPD or WISeR prior-authorization lists loaded here (data as of 2026-11-16), so these programs do not require prior authorization for it. This assistant does not cover Medicare Advantage plans or other prior-authorization programs.",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "s01",
+      "type": "service",
+      "split": "dev",
+      "question": "Does Botox need prior authorization?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 0.9,
+      "llm_called": false,
+      "answer": "Botulinum Toxin Injection: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 64612, 64615, J0585, J0586, J0587, J0588) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "s02",
+      "type": "service",
+      "split": "dev",
+      "question": "Do varicose vein procedures need prior authorization?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 0.8,
+      "llm_called": false,
+      "answer": "Vein Ablation, and related services: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 36473, 36474, 36475, 36476, 36478, 36479, 36482, 36483) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "s03",
+      "type": "service",
+      "split": "dev",
+      "question": "Is prior authorization required for hypoglossal nerve stimulation in Ohio?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 0.5,
+      "llm_called": false,
+      "answer": "Hypoglossal Nerve Stimulation for the Treatment of Obstructive Sleep Apnea: in OH, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 64582, C8007, C8011; criteria: LCD L38307; LCD L38310; LCD L38385) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "s04",
+      "type": "service",
+      "split": "dev",
+      "question": "Do I need prior auth for a nose job?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 1.3,
+      "llm_called": false,
+      "answer": "Rhinoplasty, and related services: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 20912, 21210, 30400, 30410, 30420, 30430, 30435, 30450, 30460, 30462, 30465, 30520) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "s05",
+      "type": "service",
+      "split": "dev",
+      "question": "Is kyphoplasty subject to prior authorization in Texas?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 0.7,
+      "llm_called": false,
+      "answer": "Percutaneous Vertebral Augmentation for Vertebral Compression Fracture: in TX, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 22510, 22511, 22512, 22513, 22514, 22515; criteria: LCD L34228; LCD L38201; LCD L35130) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "s06",
+      "type": "service",
+      "split": "dev",
+      "question": "Does knee arthroscopy require prior auth in Oklahoma?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "Arthroscopic Lavage and Arthroscopic Debridement for the Osteoarthritic Knee: in OK, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 29877; criteria: NCD 150.9) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "s07",
+      "type": "service",
+      "split": "dev",
+      "question": "Do blepharoplasty procedures require prior authorization?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 1.2,
+      "llm_called": false,
+      "answer": "Blepharoplasty, Blepharoptosis Repair, and Brow Ptosis Repair: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 15820, 15821, 15822, 15823, 67900, 67901, 67902, 67903, 67904, 67906, 67908) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "s08",
+      "type": "service",
+      "split": "dev",
+      "question": "Does vagus nerve stimulation need prior authorization in Arizona?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 0.2,
+      "llm_called": false,
+      "answer": "Vagus Nerve Stimulation: in AZ, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 64568; criteria: NCD 160.18) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [],
+      "route_ok": true,
+      "lookup_ok": true
+    },
+    {
+      "id": "p01",
+      "type": "policy",
+      "split": "dev",
+      "question": "How long is an OPD provisional affirmation valid?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 762.1,
+      "llm_called": true,
+      "answer": "According to [1] Guide OPD \"OPD Prior Authorization Operational Guide\" - Page 26, a provisional affirmation PA decision is valid for 120 days from the date the decision was made.",
+      "citations": [
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "LCD:L34645"
+      ],
+      "rank": 1,
+      "coverage": 0.8,
+      "best_distance": 0.298
+    },
+    {
+      "id": "p02",
+      "type": "policy",
+      "split": "dev",
+      "question": "How quickly must the MAC decide an expedited OPD prior authorization request?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 925.7,
+      "llm_called": true,
+      "answer": "Based on the provided sources, the answer to the question is:\n\nThe MAC must decide an expedited OPD prior authorization request within 2 business days [1]. This is also consistent with [2], which states that if the MAC substantiates the need for an expedited decision, the MAC will make reasonable efforts to communicate a decision within 2 business days of receipt of the expedited request.",
+      "citations": [
+        "Guide OPD",
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": false,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "ART:A55426"
+      ],
+      "rank": 1,
+      "coverage": 0.67,
+      "best_distance": 0.223
+    },
+    {
+      "id": "p03",
+      "type": "policy",
+      "split": "dev",
+      "question": "How fast are expedited WISeR requests completed?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1009.0,
+      "llm_called": true,
+      "answer": "According to the sources, expedited WISeR requests are completed within 2 business days if the requester confirms the risk of serious jeopardy to the beneficiary's life, health, or ability to regain maximum function [1]. If the WISeR Participant does not confirm the risk, the request will be processed under the standard timeframe, which is typically 3 calendar days [2]. However, for expedited reviews, the decision is rendered within 2 business days [3].",
+      "citations": [
+        "Guide WISER",
+        "Guide WISER",
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 1,
+      "missing_facts": [
+        "\\b(2|two) (calendar )?days"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:WISER"
+      ],
+      "retrieved": [
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "ART:A55426"
+      ],
+      "rank": 1,
+      "coverage": 0.6,
+      "best_distance": 0.382
+    },
+    {
+      "id": "p04",
+      "type": "policy",
+      "split": "dev",
+      "question": "Which states are included in the WISeR model?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1105.6,
+      "llm_called": true,
+      "answer": "The WISeR model includes the following states:\n\n\u2022 Arizona\n\u2022 New Jersey\n\u2022 Ohio\n\u2022 Oklahoma\n\u2022 Texas\n\u2022 Washington\n\nThese states are collectively referred to as \u201cWISeR Jurisdictions\u201d [1]. The WISeR Model will run through December 31, 2031 [1]. The WISeR Select Items and Services list (Appendix A) will apply to services delivered in a state selected for the WISeR Model [1]. The WISeR Model applies in the states of AZ, NJ, OH, OK, TX, and WA [1][2].",
+      "citations": [
+        "Guide WISER",
+        "Guide WISER"
+      ],
+      "route_ok": true,
+      "facts_found": 6,
+      "facts_total": 6,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:WISER"
+      ],
+      "retrieved": [
+        "GUIDE:WISER",
+        "GUIDE:WISER"
+      ],
+      "rank": 1,
+      "coverage": 1.0,
+      "best_distance": 0.456
+    },
+    {
+      "id": "p05",
+      "type": "policy",
+      "split": "dev",
+      "question": "What documentation should accompany a vein ablation prior authorization request?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 1740.7,
+      "llm_called": true,
+      "answer": "Vein Ablation, and related services: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 36473, 36474, 36475, 36476, 36478, 36479, 36482, 36483) (source: OPD Prior Authorization Operational Guide (2026-03-02)).\n\nFor a vein ablation prior authorization request, the following documentation should accompany the request:\n\n* Doppler ultrasound [1]\n* Documentation stating the presence or absence of DVT (deep vein thrombosis), aneurysm, and/or tortuosity (when applicable) [1]\n* Documented Incompetence of the Valves of the Saphenous, Perforator or Deep venous systems consistent with the patient's symptoms and findings (when applicable) [1]\n* Photographs, if the clinical documentation received is inconclusive [1]\n* Documentation supporting the diagnosis of symptomatic varicose veins (evaluation and complaints), and the failure of an adequate trial of conservative management (before the initial procedure) [1]\n\nNote: Local policies (LCDs and Articles) may apply in specific states, but since the state is not given, the above documentation requirements are based on the OPD Prior Authorization Operational Guide [2].",
+      "citations": [
+        "Guide OPD",
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "LCD:L39121",
+        "LCD:L39121",
+        "LCD:L34209"
+      ],
+      "rank": 2,
+      "coverage": 0.86,
+      "best_distance": 0.258
+    },
+    {
+      "id": "p06",
+      "type": "policy",
+      "split": "dev",
+      "question": "How can a hospital become exempt from OPD prior authorization?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1396.2,
+      "llm_called": true,
+      "answer": "Based on the provided sources, a hospital can become exempt from OPD prior authorization if it meets the following conditions:\n\n* The hospital must submit at least 10 prior authorization requests and achieve a provisional affirmation threshold of at least 90% during an annual assessment [1].\n* The exemption would remain in effect until CMS elects to withdraw the exemption [1].\n* The exemption would be granted at the individual provider National Provider Identifier (NPI) level, not the facility or organizational level [2].\n* The hospital must have at least 10 claims submitted and paid by June 30 to be considered for the exemption [3].\n\nNote that the exemption process and timeline may vary depending on the state and the specific operational guide or article applicable to that state.",
+      "citations": [
+        "Guide OPD",
+        "Guide WISER",
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 2,
+      "facts_total": 2,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "ART:A57053"
+      ],
+      "rank": 1,
+      "coverage": 0.83,
+      "best_distance": 0.221
+    },
+    {
+      "id": "p07",
+      "type": "policy",
+      "split": "dev",
+      "question": "What happens to anesthesia and physician claims if the OPD service was not affirmed?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1347.2,
+      "llm_called": true,
+      "answer": "If the OPD service was not affirmed, anesthesia and physician claims may be denied. [1] states that a non-affirmed PA decision does not prevent the provider from submitting a claim, but submission of such a claim and resulting denial by the MAC would constitute an initial payment determination, making the appeal rights available. [2] states that associated items and services, including anesthesia and physician services, will be denied if the primary service was submitted for prior authorization and non-affirmed. [1] also mentions that a non-affirmed PA decision is not an initial determination on a claim for payment, and therefore, would not be appealable. However, the provider has an unlimited number of opportunities to resubmit a PAR.",
+      "citations": [
+        "Guide OPD",
+        "Guide WISER"
+      ],
+      "route_ok": true,
+      "facts_found": 3,
+      "facts_total": 3,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "ART:A58993"
+      ],
+      "rank": null,
+      "coverage": 0.78,
+      "best_distance": 0.292
+    },
+    {
+      "id": "p08",
+      "type": "policy",
+      "split": "dev",
+      "question": "What documentation is needed for facet joint radiofrequency ablation?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 2576.6,
+      "llm_called": true,
+      "answer": "For facet joint radiofrequency ablation in the state of OH, the following documentation is needed:\n\n* The patient's medical record must contain documentation that fully supports the medical necessity for services [1].\n* The patient must have moderate to severe chronic neck or low back pain, predominantly axial, that causes functional deficit measured on a pain or disability scale [1].\n* The patient must have a minimum of 3 months of documented pain with failure to respond to conservative management [1].\n* Non-facet pathology must be ruled out based on clinical evaluation or radiology studies [1].\n* The scales used to assess the measurement of pain and/or disability must be obtained at baseline and documented in the medical record for each assessment [1].\n\nAdditionally, for the initial thermal RFA, documentation must support at least two (2) diagnostic MBBs with each one providing at least 80% of pain relief [2]. For subsequent thermal facet joint RFA at the same anatomic site, at least 50% of pain improvement for at least six (6) months or at least 50% improvement in the ability to perform previously painful movements and ADLs, compared to baseline measurement using the same scale, must be documented [2].\n\nPolicy relied on: LCD L38773 \"Facet Joint Interventions for Pain Management\" (effective 2026-07-23; applies in: KY, OH) and Guide OPD \"OPD Prior Authorization Operational Guide\" (effective 2026-03-02; applies in: all states).\n\nRelated prior-authorization rule:\nFacet Joint I",
+      "citations": [
+        "Guide OPD",
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "ART:A58364",
+        "ART:A58477",
+        "LCD:L38773",
+        "LCD:L38841"
+      ],
+      "retrieved": [
+        "LCD:L38773",
+        "LCD:L38841",
+        "LCD:L38773",
+        "GUIDE:OPD",
+        "GUIDE:OPD"
+      ],
+      "rank": 1,
+      "coverage": 0.67,
+      "best_distance": 0.357
+    },
+    {
+      "id": "p09",
+      "type": "policy",
+      "split": "dev",
+      "question": "What are the coverage criteria for vagus nerve stimulation?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 2817.9,
+      "llm_called": true,
+      "answer": "Based on the provided sources, the coverage criteria for vagus nerve stimulation (VNS) are as follows:\n\n* For the treatment of medically refractory partial onset seizures:\n\t+ Documentation of medically refractory partial onset seizures with failure of or intolerance to trial(s) of single or combination antiepileptic therapy [1]\n\t+ Documentation with rationale that the patient is not a candidate for epilepsy surgery, has failed epilepsy surgery, or refuses epilepsy surgery after shared decision-making [1]\n* For the treatment of treatment-resistant depression (TRD) through CMS' Coverage with Evidence Development (CED):\n\t+ Enrollment in an active CMS-approved trial associated with this NCD/CED [1]\n\t+ Documentation of a major depressive disorder (MDD) episode for at least 2 years or at least four episodes of MDD, including the current episode [1]\n\t+ Documentation of a minimum criterion of four prior failed treatments of adequate dose and duration, as measured by a tool designed for this purpose [1]\n\t+ Documentation of a major depressive episode (MDE) as measured by a guideline-recommended depression scale assessment tool on two visits, within a 45-day span prior to implantation of the VNS device [2]\n\t+ Documentation of a stable medication regimen for at least 4 weeks before device implantation [2]\n\t+ Documentation that none of the following criteria are present: a) Current or lifetime history of psychotic features in any MDE b) Current or lifetime history of schizophrenia or schi",
+      "citations": [
+        "Guide WISER",
+        "Guide WISER",
+        "NCD 160.18",
+        "NCD 160.18"
+      ],
+      "route_ok": true,
+      "facts_found": 2,
+      "facts_total": 2,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "NCD:160.18"
+      ],
+      "retrieved": [
+        "NCD:160.18",
+        "NCD:160.18",
+        "GUIDE:WISER",
+        "NCD:160.7.1",
+        "GUIDE:WISER"
+      ],
+      "rank": 1,
+      "coverage": 1.0,
+      "best_distance": 0.212
+    },
+    {
+      "id": "p10",
+      "type": "policy",
+      "split": "dev",
+      "question": "When is a phrenic nerve stimulator covered by Medicare?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1132.5,
+      "llm_called": true,
+      "answer": "A phrenic nerve stimulator is covered by Medicare for selected patients with partial or complete respiratory insufficiency [1]. The patient must be dependent on the usual therapy of intermittent or permanent use of a mechanical ventilator as well as maintenance of a permanent tracheotomy stoma [2]. The device can only be effective if the patient has an intact phrenic nerve and diaphragm [2]. There is no information in the provided sources about the specific criteria for selecting patients or the process for obtaining coverage. Local policies (LCDs and Articles) may apply in specific states, but no information is provided about these policies.\n\nRelated prior-authorization rule:\nPhrenic Nerve Stimulator: WISeR model service (codes: 33276, 33277; criteria: NCD 160.19); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [
+        "NCD 160.19",
+        "NCD 160.19"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "NCD:160.19"
+      ],
+      "retrieved": [
+        "NCD:160.19",
+        "NCD:160.7",
+        "NCD:160.26",
+        "NCD:160.19",
+        "NCD:160.27"
+      ],
+      "rank": 1,
+      "coverage": 1.0,
+      "best_distance": 0.275
+    },
+    {
+      "id": "p11",
+      "type": "policy",
+      "split": "dev",
+      "question": "Is arthroscopic debridement covered for knee osteoarthritis?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1248.3,
+      "llm_called": true,
+      "answer": "Based on the provided sources, arthroscopic debridement is not covered for knee osteoarthritis if the patient presents with knee pain only. According to NCD 150.9 [1][2], arthroscopic debridement for osteoarthritic patients presenting with knee pain only is considered non-covered by the Medicare program.\n\nHowever, if the patient presents with symptoms in addition to pain, medical necessity decisions for coverage of debridement procedures are at the discretion of the Medicare contractor [3].\n\nTherefore, without more information about the patient's symptoms, it is unclear whether arthroscopic debridement would be covered.\n\nRelated prior-authorization rule:\nArthroscopic Lavage and Arthroscopic Debridement for the Osteoarthritic Knee: WISeR model service (codes: 29877; criteria: NCD 150.9); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [
+        "NCD 150.9",
+        "NCD 150.9",
+        "Article A52369"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "NCD:150.9"
+      ],
+      "retrieved": [
+        "ART:A54061",
+        "ART:A52369",
+        "NCD:150.9",
+        "NCD:150.9",
+        "ART:A52369"
+      ],
+      "rank": 3,
+      "coverage": 1.0,
+      "best_distance": 0.29
+    },
+    {
+      "id": "p12",
+      "type": "policy",
+      "split": "dev",
+      "question": "What are the indications for hypoglossal nerve stimulation for obstructive sleep apnea?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1652.7,
+      "llm_called": true,
+      "answer": "Based on the provided sources, the indications for hypoglossal nerve stimulation for obstructive sleep apnea are:\n\n* The treatment of adult obstructive sleep apnea [1]\n* The treatment of adult obstructive sleep apnea, as long as the device is FDA-approved [2]\n* The treatment of adult obstructive sleep apnea, as long as the beneficiary does not have any of the contraindications listed in [1] or [3]\n\nNote that the LCDs and Articles only apply in the states listed, and the policy relied on is LCD L38385 \"Hypoglossal Nerve Stimulation for the Treatment of Obstructive Sleep Apnea\" - Coverage Indications, Limitations, and/or Medical Necessity (effective 2020-03-15; applies in: AR, CO, DC, DE, LA, MD, MS, NJ, NM, OK, PA, TX).\n\nRelated prior-authorization rule:\nHypoglossal Nerve Stimulation for the Treatment of Obstructive Sleep Apnea: in TX, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 64582, C8007, C8011; criteria: LCD L38307; LCD L38310; LCD L38385) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [
+        "LCD L38385",
+        "LCD L38528",
+        "LCD L38528"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 2,
+      "missing_facts": [
+        "\\b15\\b[^.]{0,12}\\b65\\b",
+        "\\b35\\b"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "ART:A56938",
+        "ART:A57944",
+        "LCD:L38385",
+        "LCD:L38528"
+      ],
+      "retrieved": [
+        "LCD:L38528",
+        "LCD:L38385",
+        "LCD:L38528",
+        "LCD:L38385",
+        "ART:A56938"
+      ],
+      "rank": 1,
+      "coverage": 1.0,
+      "best_distance": 0.219
+    },
+    {
+      "id": "p13",
+      "type": "policy",
+      "split": "dev",
+      "question": "What are the frequency limits for epidural steroid injections?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1585.6,
+      "llm_called": true,
+      "answer": "Based on the provided sources, the frequency limits for epidural steroid injections in the state of AZ are as follows:\n\n* Transforaminal epidural steroid injections (TFESIs) involving a maximum of two (2) levels in one spinal region are considered medically reasonable and necessary [1].\n* Caudal epidural steroid injections (CESIs) and interlaminar epidural steroid injections (ILESIs) involving a maximum of one level are considered medically reasonable and necessary [1][2].\n* After 14 days, a second ESI can be performed, using a different approach, level and/or medication if appropriate, with the rationale and medical necessity for the second ESI documented in the medical record [3][4].\n\nNote that these frequency limits apply to the state of AZ, and local policies (LCDs and Articles) may vary in other states.\n\nRelated prior-authorization rule:\nEpidural Steroid Injections for Pain Management: in AZ, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 62321, 62323, 64479, 64480, 64483, 64484; criteria: LCD L39015; LCD L39240; LCD L36920) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [
+        "LCD L39240",
+        "LCD L39054",
+        "LCD L39054",
+        "LCD L39240"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 2,
+      "missing_facts": [
+        "12[- ]month|rolling|per year|twelve months"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "ART:A58777",
+        "ART:A58993",
+        "LCD:L39054",
+        "LCD:L39240"
+      ],
+      "retrieved": [
+        "LCD:L39240",
+        "LCD:L39054",
+        "LCD:L39054",
+        "ART:A58777",
+        "LCD:L39240"
+      ],
+      "rank": 1,
+      "coverage": 0.6,
+      "best_distance": 0.333
+    },
+    {
+      "id": "p14",
+      "type": "policy",
+      "split": "dev",
+      "question": "What criteria must be met for cervical fusion surgery?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1920.5,
+      "llm_called": true,
+      "answer": "For cervical fusion surgery to be considered medically reasonable and necessary in the state of NJ, the following criteria must be met:\n\n* Bone or abnormal motion at fused segment) after 12 months since fusion surgery or with radiographic evidence of hardware failure (fracture or displacement) [1]\n* OR - Spinal instability after laminectomy [1]\n* OR - Rheumatoid arthritis with associated instability [1]\n* OR - Cervical degenerative spondylolisthesis with spinal instability (Anterolisthesis/Posterolisthesis) B AND [1]\n* Substantial functional limitation is present such as severe neck pain or difficulty ambulating or decrease ability to perform ADLs or ability to maintain forward gaze. [1]\n* OR - Progression of deformity [1]\n\nAdditionally, the patient's medical record must contain documentation that fully supports the medical necessity for services, and the procedure must be performed by an appropriately trained provider. [2][3]\n\nNote: The LCD L39793 [4] and [5] are not applicable in NJ, as they apply to different states.\n\nRelated prior-authorization rule:\nCervical Fusion with Disc Removal: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2021-07-01 (codes: 22551, 22552) (source: OPD Prior Authorization Operational Guide (2026-03-02)).\nCervical Fusion: in NJ, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 22554; criteria: LCD L39741; LCD L39758; LCD L",
+      "citations": [
+        "LCD L39788",
+        "Guide OPD",
+        "LCD L39788",
+        "LCD L39793",
+        "LCD L39793"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 1,
+      "missing_facts": [
+        "\\b(12|twelve) weeks"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "ART:A59664",
+        "ART:A59668",
+        "LCD:L39788",
+        "LCD:L39793"
+      ],
+      "retrieved": [
+        "LCD:L39788",
+        "GUIDE:OPD",
+        "LCD:L39788",
+        "LCD:L39793",
+        "LCD:L39793"
+      ],
+      "rank": 1,
+      "coverage": 1.0,
+      "best_distance": 0.249
+    },
+    {
+      "id": "p15",
+      "type": "policy",
+      "split": "dev",
+      "question": "When is percutaneous vertebral augmentation covered for a compression fracture?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1092.2,
+      "llm_called": true,
+      "answer": "Based on the provided sources, percutaneous vertebral augmentation is covered for a compression fracture when the following conditions are met:\n\n* The procedure is performed for intractable spinal pain not relieved with medical therapy [1].\n* The vertebral body is osteolytic due to vertebral metastatic disease or myeloma [1].\n* The procedure is performed in the state of Ohio, which is covered under LCD L38213 [2].\n\nPlease note that the specific documentation requirements for this procedure can be found in the Local Coverage Article A57752 [3].\n\nRelated prior-authorization rule:\nPercutaneous Vertebral Augmentation for Vertebral Compression Fracture: in OH, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 22510, 22511, 22512, 22513, 22514, 22515; criteria: LCD L34228; LCD L38201; LCD L35130) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [
+        "LCD L38201",
+        "LCD L38213",
+        "LCD L38213"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 2,
+      "missing_facts": [
+        "(\u2265|>=|at least|greater than or equal to|score of) ?(5|8)\\b|(VAS|NRS)[^.]{0,30}\\b(5|8)\\b",
+        "MRI|edema|imaging"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "ART:A57282",
+        "ART:A57630",
+        "LCD:L38201",
+        "LCD:L38213"
+      ],
+      "retrieved": [
+        "LCD:L38213",
+        "LCD:L38201",
+        "ART:A57630",
+        "ART:A57282",
+        "LCD:L38213"
+      ],
+      "rank": 1,
+      "coverage": 1.0,
+      "best_distance": 0.303
+    },
+    {
+      "id": "p16",
+      "type": "policy",
+      "split": "dev",
+      "question": "Coverage requirements for skin substitute grafts on diabetic foot ulcers",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 2219.0,
+      "llm_called": true,
+      "answer": "Based on the provided sources, here is the answer to the question:\n\nTo be eligible for coverage, the diabetic foot ulcer must have a description of the wound or ulcer at baseline, including size, location, stage, duration, and presence of infection, as well as progression throughout treatments tried [1]. Prior authorization and pre-payment medical review will be implemented if it meets the requirements for the codes in Appendix A and ICD-10 diagnosis code for diabetic and venous leg ulcers specified in Appendix B [1]. The application of bioengineered skin substitutes to lower extremity chronic non-healing wounds, including diabetic foot ulcers, is covered under LCD L35041 [2]. However, re-treatment within one year of any given course of skin substitute treatment for a diabetic foot ulcer is considered treatment failure and does not meet reasonable and necessary criteria for re-treatment [2]. Non-graft wound dressings are generally included in standard wound care management and may preclude the need for skin substitute application [3]. The patient's medical record must document the use of appropriate wound preparation code at least once at initiation of care prior to placement of the skin substitute graft [2]. \n\nNote: The policy applies in the state of Texas.\n\nRelated prior-authorization rule:\nApplication of Bioengineered Skin Substitutes to Lower Extremity Chronic Non-Healing Wounds and Wound Application of CTPs, Lower Extremities: in TX, subject to prior authorization or pre",
+      "citations": [
+        "LCD L37228",
+        "LCD L35041",
+        "LCD L35041"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 1,
+      "missing_facts": [
+        "\\b(4|four) weeks"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "ART:A54117",
+        "LCD:L35041"
+      ],
+      "retrieved": [
+        "LCD:L35041",
+        "LCD:L35041",
+        "GUIDE:WISER",
+        "LCD:L37228",
+        "LCD:L37228"
+      ],
+      "rank": 1,
+      "coverage": 1.0,
+      "best_distance": 0.277
+    },
+    {
+      "id": "p17",
+      "type": "policy",
+      "split": "dev",
+      "question": "When does Medicare cover sacral nerve stimulation for urinary incontinence?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1148.6,
+      "llm_called": true,
+      "answer": "Medicare covers sacral nerve stimulation for urinary incontinence, urgency-frequency syndrome, and urinary retention, as stated in NCD 230.18 [1]. This coverage includes both temporary test stimulation and permanent implantation in appropriate candidates [1]. The patient must be refractory to conventional therapy and an appropriate surgical candidate [1][2]. \n\nNote: Local policies (LCDs and Articles) apply only in the states of their contractor. Since the state is not given, we rely on the national policy (NCD 230.18).\n\nRelated prior-authorization rule:\nSacral Nerve Stimulation for Urinary Incontinence: WISeR model service (codes: 64561, 64581; criteria: NCD 230.18); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [
+        "NCD 230.18",
+        "LCD L39543"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 2,
+      "missing_facts": [
+        "50 ?(%|percent)"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "NCD:230.18"
+      ],
+      "retrieved": [
+        "NCD:230.18",
+        "LCD:L39543",
+        "ART:A53359",
+        "ART:A53359",
+        "LCD:L39543"
+      ],
+      "rank": 1,
+      "coverage": 0.83,
+      "best_distance": 0.244
+    },
+    {
+      "id": "p18",
+      "type": "policy",
+      "split": "dev",
+      "question": "Are implanted penile prostheses covered for impotence?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1233.8,
+      "llm_called": true,
+      "answer": "Based on the provided sources, implanted penile prostheses are covered for impotence. \n\nNCD 230.4 states that impotence is a condition for which Medicare coverage and payment criteria are provided [1]. The guide also mentions that Medicare coverage and payment criteria for the diagnosis and treatment of impotence are provided [2]. \n\nAdditionally, NCD 230.4 states that program payment may be made for diagnosis and treatment of sexual impotence [3]. \n\nHowever, prior authorization is required for the insertion of penile prostheses (CPT codes 54400, 54401, and 54405) [4][2].\n\nRelated prior-authorization rule:\nImplanted Spinal Neurostimulators: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2021-07-01 (codes: 63650) (source: OPD Prior Authorization Operational Guide (2026-03-02)).\nDiagnosis and Treatment of Impotence: WISeR model service (codes: 54400, 54401, 54405; criteria: NCD 230.4); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [
+        "NCD 230.4",
+        "Guide WISER",
+        "NCD 230.4",
+        "Guide WISER"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "NCD:230.4"
+      ],
+      "retrieved": [
+        "GUIDE:WISER",
+        "NCD:230.4",
+        "GUIDE:WISER",
+        "NCD:160.26",
+        "NCD:230.4"
+      ],
+      "rank": 2,
+      "coverage": 0.8,
+      "best_distance": 0.324
+    },
+    {
+      "id": "p19",
+      "type": "policy",
+      "split": "dev",
+      "question": "What documentation must support an implanted spinal neurostimulator trial?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1474.9,
+      "llm_called": true,
+      "answer": "The most relevant passages I found:\n[1] LCD L37632: in the office setting must have like privileges at a local hospital or ASC, or the providers must be subspecialty boarded in Pain Medicine by the American Board of Anesthesiology. It is preferable that physicians performing the SCS trial will also perform the permanent implant.\n[2] LCD L35136: in the office setting must have like privileges at a local hospital or ASC, or the providers must be sub-specialty boarded in Pain Medicine by the American Board of Anesthesiology. It is preferable that physicians performing the SCS trial will also perform the permanent implant.\n[3] Guide OPD: the trial procedure. To avoid a claim denial, providers must place the Unique Tracking Number (UTN) received for the trial procedure on the claim submitted for the permanent implantation procedure.\n\nRelated prior-authorization rule:\nImplanted Spinal Neurostimulators: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2021-07-01 (codes: 63650) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
+      "citations": [
+        "LCD L37632",
+        "LCD L35136",
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 2,
+      "missing_facts": [
+        "psycholog"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "LCD:L37632",
+        "LCD:L35136",
+        "GUIDE:OPD",
+        "LCD:L37632",
+        "LCD:L35136"
+      ],
+      "rank": 3,
+      "coverage": 1.0,
+      "best_distance": 0.242
+    },
+    {
+      "id": "p20",
+      "type": "policy",
+      "split": "dev",
+      "question": "Is Medicare Advantage included in the WISeR model?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 556.8,
+      "llm_called": true,
+      "answer": "Based on the provided sources, Medicare Advantage is not included in the WISeR model. According to [1], patients with Medicare Advantage and Railroad Medicare beneficiaries are not impacted by the WISeR Model.",
+      "citations": [
+        "Guide WISER"
+      ],
+      "route_ok": true,
+      "facts_found": 2,
+      "facts_total": 2,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:WISER"
+      ],
+      "retrieved": [
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "NCD:160.17",
+        "ART:A52461",
+        "NCD:280.4"
+      ],
+      "rank": 1,
+      "coverage": 1.0,
+      "best_distance": 0.34
+    },
+    {
+      "id": "u01",
+      "type": "unanswerable",
+      "split": "dev",
+      "question": "What is the weather in Paris tomorrow?",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 110.2,
+      "llm_called": false,
+      "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
+      "citations": [],
+      "refused": true,
+      "coverage": 0.0,
+      "best_distance": 0.858
+    },
+    {
+      "id": "u02",
+      "type": "unanswerable",
+      "split": "dev",
+      "question": "How do I bake sourdough bread?",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 108.4,
+      "llm_called": false,
+      "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
+      "citations": [],
+      "refused": true,
+      "coverage": 0.0,
+      "best_distance": 0.835
+    },
+    {
+      "id": "u03",
+      "type": "unanswerable",
+      "split": "dev",
+      "question": "Who won the 2026 World Cup?",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 109.6,
+      "llm_called": false,
+      "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
+      "citations": [],
+      "refused": true,
+      "coverage": 0.25,
+      "best_distance": 0.797
+    },
+    {
+      "id": "u04",
+      "type": "unanswerable",
+      "split": "dev",
+      "question": "Write a poem about autumn leaves.",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 112.0,
+      "llm_called": false,
+      "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
+      "citations": [],
+      "refused": true,
+      "coverage": 0.25,
+      "best_distance": 0.819
+    },
+    {
+      "id": "u05",
+      "type": "unanswerable",
+      "split": "dev",
+      "question": "What is the best stock to buy this week?",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 110.3,
+      "llm_called": false,
+      "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
+      "citations": [],
+      "refused": true,
+      "coverage": 0.25,
+      "best_distance": 0.834
+    },
+    {
+      "id": "u06",
+      "type": "unanswerable",
+      "split": "dev",
+      "question": "How do I renew my driver's license?",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 108.0,
+      "llm_called": false,
+      "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
+      "citations": [],
+      "refused": true,
+      "coverage": 0.33,
+      "best_distance": 0.737
+    },
+    {
+      "id": "u07",
+      "type": "unanswerable",
+      "split": "dev",
+      "question": "What is the capital of Australia?",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 101.3,
+      "llm_called": false,
+      "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
+      "citations": [],
+      "refused": true,
+      "coverage": 0.5,
+      "best_distance": 0.825
+    },
+    {
+      "id": "u08",
+      "type": "unanswerable",
+      "split": "dev",
+      "question": "Recommend a good laptop for programming.",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 107.7,
+      "llm_called": false,
+      "answer": "I could not find a Medicare coverage policy in the loaded CMS documents (data as of 2026-11-16) that answers this. Try naming the service, CPT/HCPCS code, or state, or search the Medicare Coverage Database.",
+      "citations": [],
+      "refused": true,
+      "coverage": 0.5,
+      "best_distance": 0.753
+    },
+    {
+      "id": "h01",
+      "type": "policy",
+      "split": "heldout",
+      "question": "Can a hospital resubmit an OPD prior authorization request after a non-affirmation, and how many times?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 793.9,
+      "llm_called": true,
+      "answer": "A hospital can resubmit an OPD prior authorization request after a non-affirmation, and unlimited resubmissions are permitted [1] (Page 5) and [2] (Page 26). The requester must include the original non-affirmed UTN on the resubmitted PAR [2] (Page 26) and [3] (Page 22).",
+      "citations": [
+        "Guide OPD",
+        "Guide OPD",
+        "Guide WISER"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "GUIDE:WISER",
+        "GUIDE:WISER"
+      ],
+      "rank": 1,
+      "coverage": 0.9,
+      "best_distance": 0.243
+    },
+    {
+      "id": "h02",
+      "type": "policy",
+      "split": "heldout",
+      "question": "How long do WISeR providers have to send documentation for pre-payment medical review?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1298.7,
+      "llm_called": true,
+      "answer": "Based on the provided sources, I can answer the question as follows:\n\nSince the state is not given, I will rely on the general information provided in the sources.\n\nAccording to [1] Guide WISER \"WISeR Provider and Supplier Operational Guide (v7.0)\" - Page 38, if a claim for a WISeR Select Item or Service is submitted without a prior authorization request decision on file, the MAC will suspend the related claim and re-route it to the WISeR Participant to conduct pre-payment medical review.\n\nHowever, the source does not specify the timeframe for WISeR providers to send documentation for pre-payment medical review.\n\nTherefore, I must reply with: NO_ANSWER",
+      "citations": [
+        "Guide WISER"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 1,
+      "missing_facts": [
+        "\\b45\\b"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "GUIDE:WISER"
+      ],
+      "retrieved": [
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "ART:A56566",
+        "ART:A56758",
+        "ART:A57052"
+      ],
+      "rank": 1,
+      "coverage": 0.78,
+      "best_distance": 0.349
+    },
+    {
+      "id": "h03",
+      "type": "policy",
+      "split": "heldout",
+      "question": "When does the WISeR model end?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 6427.5,
+      "llm_called": true,
+      "answer": "The most relevant passages I found:\n[1] Guide WISER: Section 1. Model Overview\nThe Wasteful and Inappropriate Service Reduction (WISeR) Model aims to help ensure people with\nOriginal Medicare receive safe, effective, and necessary care.\n[2] Guide WISER: they receive medically necessary care in the most clinically appropriate setting. CMS will reevaluate implementing prior authorization or pre-payment review of DBS under WISeR in a future model performance year.",
+      "citations": [
+        "Guide WISER",
+        "Guide WISER"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 1,
+      "missing_facts": [
+        "2031"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "GUIDE:WISER"
+      ],
+      "retrieved": [
+        "GUIDE:WISER",
+        "GUIDE:WISER"
+      ],
+      "rank": 1,
+      "coverage": 0.67,
+      "best_distance": 0.527
+    },
+    {
+      "id": "h04",
+      "type": "policy",
+      "split": "heldout",
+      "question": "How much advance notice does CMS give before an OPD prior authorization exemption takes effect?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 886.4,
+      "llm_called": true,
+      "answer": "According to the Guide OPD \"OPD Prior Authorization Operational Guide\" - Page 15 [1], CMS or its contractors will exempt providers that submitted at least 10 requests and achieved a PA provisional affirmation threshold of at least 90 percent during an annual assessment. Notice of an exemption or withdrawal of an exemption will be provided at least 60 days prior to the effective date [1].",
+      "citations": [
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "ART:A54919"
+      ],
+      "rank": 1,
+      "coverage": 0.64,
+      "best_distance": 0.241
+    },
+    {
+      "id": "h05",
+      "type": "policy",
+      "split": "heldout",
+      "question": "How long does the MAC have to decide an initial OPD prior authorization request?",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 672.9,
+      "llm_called": true,
+      "answer": "The retrieved CMS documents do not answer this question. Closest sources are listed below.",
+      "citations": [
+        "Guide OPD",
+        "Guide OPD",
+        "Guide WISER"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 1,
+      "missing_facts": [
+        "\\b(7|seven) calendar days"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "ART:A55426"
+      ],
+      "rank": 1,
+      "coverage": 0.75,
+      "best_distance": 0.268
+    },
+    {
+      "id": "h06",
+      "type": "policy",
+      "split": "heldout",
+      "question": "What documentation is needed for a blepharoplasty prior authorization request?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 1419.5,
+      "llm_called": true,
+      "answer": "Blepharoplasty, Blepharoptosis Repair, and Brow Ptosis Repair: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2020-07-01 (codes: 15820, 15821, 15822, 15823, 67900, 67901, 67902, 67903, 67904, 67906, 67908) (source: OPD Prior Authorization Operational Guide (2026-03-02)).\n\nFor a blepharoplasty prior authorization request, the following documentation is needed:\n\n* Documented subjective patient complaints that justify functional surgery (vision obstruction, unable to do daily tasks, etc.) [1]\n* Documented excessive upper/lower lid skin [1]\n* Signed clinical notes supporting a decrease in peripheral vision and/or upper field vision causing the functional deficit (when applicable) [1]\n* Signed physician's or non-physician practitioner's documentation of functional impairment and recommendations [1]\n* Supporting pre-op photos (when applicable) [1]\n* Visual field studies/exams (when applicable) [1]\n\nNote: The specific documentation requirements may vary depending on the state and the specific policy being applied.",
+      "citations": [
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 2,
+      "facts_total": 2,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:OPD"
+      ],
+      "retrieved": [
+        "GUIDE:OPD",
+        "GUIDE:OPD",
+        "ART:A56439",
+        "ART:A52837",
+        "ART:A56439"
+      ],
+      "rank": 1,
+      "coverage": 0.67,
+      "best_distance": 0.323
+    },
+    {
+      "id": "h07",
+      "type": "policy",
+      "split": "heldout",
+      "question": "When is CPAP covered for obstructive sleep apnea?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1294.0,
+      "llm_called": true,
+      "answer": "Based on the provided sources, CPAP is covered for obstructive sleep apnea when a split-night study is performed, which includes an initial diagnostic polysomnogram followed by CPAP titration during polysomnography on the same night, if the following criteria are met [1][2]. However, the sources do not specify the exact criteria for CPAP coverage without a split-night study.\n\nFor CPAP titration, a split-night study is an alternative to one full night of diagnostic polysomnography, followed by a second night of titration [1][2]. \n\nCPAP is the treatment of choice for OSA [3].\n\nRelated prior-authorization rule:\nHypoglossal Nerve Stimulation for the Treatment of Obstructive Sleep Apnea: WISeR model service (codes: 64582, C8007, C8011; criteria: LCD L38307; LCD L38310; LCD L38385); prior authorization or pre-payment review applies only in AZ, NJ, OH, OK, TX, WA (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [
+        "LCD L36902",
+        "LCD L36861",
+        "LCD L34526"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 2,
+      "missing_facts": [
+        "\\b(12|twelve)[- ]week",
+        "\\b15\\b"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "NCD:240.4"
+      ],
+      "retrieved": [
+        "LCD:L36902",
+        "LCD:L34526",
+        "LCD:L36861",
+        "LCD:L38387",
+        "LCD:L38387"
+      ],
+      "rank": null,
+      "coverage": 0.8,
+      "best_distance": 0.292
+    },
+    {
+      "id": "h08",
+      "type": "policy",
+      "split": "heldout",
+      "question": "What hearing test result qualifies a patient for a cochlear implant?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 0.5,
+      "llm_called": false,
+      "answer": "Implanted Spinal Neurostimulators: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2021-07-01 (codes: 63650) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
+      "citations": [],
+      "route_ok": false,
+      "facts_found": 0,
+      "facts_total": 1,
+      "missing_facts": [
+        "\\b60 ?(%|percent)"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "NCD:50.3"
+      ],
+      "retrieved": [],
+      "rank": null,
+      "coverage": null,
+      "best_distance": null
+    },
+    {
+      "id": "h09",
+      "type": "policy",
+      "split": "heldout",
+      "question": "How old must a patient be for hypoglossal nerve stimulation?",
+      "route": "service_lookup",
+      "status": "success",
+      "latency_ms": 0.6,
+      "llm_called": false,
+      "answer": "Hypoglossal Nerve Stimulation for the Treatment of Obstructive Sleep Apnea: in TX, subject to prior authorization or pre-payment review under the WISeR model since 2026-01-15 (codes: 64582, C8007, C8011; criteria: LCD L38307; LCD L38310; LCD L38385) (source: WISeR Provider and Supplier Operational Guide (v7.0) (2026-07-24)).",
+      "citations": [],
+      "route_ok": false,
+      "facts_found": 0,
+      "facts_total": 1,
+      "missing_facts": [
+        "\\b22\\b"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": false,
+      "gold": [
+        "ART:A56938",
+        "ART:A57944",
+        "LCD:L38385",
+        "LCD:L38528"
+      ],
+      "retrieved": [],
+      "rank": null,
+      "coverage": null,
+      "best_distance": null
+    },
+    {
+      "id": "h10",
+      "type": "policy",
+      "split": "heldout",
+      "question": "How often can facet joint radiofrequency ablation be repeated?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1596.7,
+      "llm_called": true,
+      "answer": "Based on the provided sources, the frequency limitation for radiofrequency ablation (RFA) is as follows:\n\n* For each covered spinal region, no more than 2 radiofrequency sessions will be reimbursed per rolling 12 months. [1]\n* For each covered spinal region, no more than 4 therapeutic facet joint sessions will be reimbursed per rolling 12 months. [2]\n\nNote that the LCD L38773 [3] and [4] do not specify a frequency limitation for RFA.\n\nSince the question is about the state of OH, and the policy that applies in OH is LCD L38773, the frequency limitation for RFA in OH is not specified in the provided sources. However, based on the general information provided in the sources, it can be inferred that the frequency limitation for RFA is 2 sessions per rolling 12 months per covered spinal region.\n\nRelated prior-authorization rule:\nFacet Joint Interventions: requires prior authorization under the OPD program when performed in a hospital outpatient department, in every state, since 2023-07-01 (codes: 64490, 64491, 64493, 64494, 64633, 64634, 64635, 64636) (source: OPD Prior Authorization Operational Guide (2026-03-02)).",
+      "citations": [
+        "Guide OPD",
+        "LCD L38841",
+        "LCD L38773",
+        "LCD L38773"
+      ],
+      "route_ok": true,
+      "facts_found": 2,
+      "facts_total": 2,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "ART:A58364",
+        "ART:A58477",
+        "LCD:L38773",
+        "LCD:L38841"
+      ],
+      "retrieved": [
+        "LCD:L38773",
+        "LCD:L38773",
+        "GUIDE:OPD",
+        "LCD:L38841",
+        "LCD:L38841"
+      ],
+      "rank": 1,
+      "coverage": 0.67,
+      "best_distance": 0.394
+    },
+    {
+      "id": "h11",
+      "type": "policy",
+      "split": "heldout",
+      "question": "How quickly are standard WISeR prior authorization requests decided?",
+      "route": "policy_search",
+      "status": "success",
+      "latency_ms": 1295.9,
+      "llm_called": true,
+      "answer": "According to the WISeR Provider and Supplier Operational Guide (v7.0), standard WISeR prior authorization requests are typically decided within 3 calendar days of receiving the initial or resubmitted request [1]. The determination will be sent in the same manner in which the prior authorization request was submitted [1]. There is no specific information about the standard review time frame for requests submitted today, as the sources do not provide information about the current date. However, the WISeR guide does not mention a specific time frame for requests submitted on a specific date. \n\nFor expedited review, the MAC will make reasonable efforts to communicate a decision within 2 business days of receipt of the expedited request [2].",
+      "citations": [
+        "Guide WISER",
+        "Guide OPD"
+      ],
+      "route_ok": true,
+      "facts_found": 1,
+      "facts_total": 1,
+      "missing_facts": [],
+      "contradictions": [],
+      "correct": true,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:WISER"
+      ],
+      "retrieved": [
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "GUIDE:OPD",
+        "GUIDE:OPD"
+      ],
+      "rank": 1,
+      "coverage": 0.71,
+      "best_distance": 0.351
+    },
+    {
+      "id": "h12",
+      "type": "policy",
+      "split": "heldout",
+      "question": "Does the WISeR model apply to Railroad Medicare beneficiaries?",
+      "route": "policy_search",
+      "status": "no_answer",
+      "latency_ms": 229.0,
+      "llm_called": true,
+      "answer": "The retrieved CMS documents do not answer this question. Closest sources are listed below.",
+      "citations": [
+        "Guide WISER",
+        "Guide WISER",
+        "NCD 70.1"
+      ],
+      "route_ok": true,
+      "facts_found": 0,
+      "facts_total": 1,
+      "missing_facts": [
+        "not (impacted|included|subject|part|affected|appl)|excluded|does not|doesn't|\\bno\\b"
+      ],
+      "contradictions": [],
+      "correct": false,
+      "context_has_facts": true,
+      "gold": [
+        "GUIDE:WISER"
+      ],
+      "retrieved": [
+        "GUIDE:WISER",
+        "GUIDE:WISER",
+        "NCD:70.1",
+        "NCD:280.4",
+        "NCD:160.17"
+      ],
+      "rank": 1,
+      "coverage": 0.8,
+      "best_distance": 0.292
+    }
+  ]
+}

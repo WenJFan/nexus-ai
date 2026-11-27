@@ -2,7 +2,7 @@
 #
 # Before `docker compose up --build`:
 #   1. build the knowledge base once (ai-engine/coverage_kb/build_all.bat) -> data/cms/
-#   2. run Ollama on the host with the model pulled:  ollama pull qwen2.5
+#   2. run Ollama on the host with the model pulled:  ollama pull llama3.1
 services:
   redis:
     image: redis:7-alpine
@@ -21,7 +21,7 @@ services:
     environment:
       REDIS_HOST: redis
       OLLAMA_HOST: http://host.docker.internal:11434
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1}
       NEXUS_DATA_DIR: /data/cms
       NEXUS_WORKERS: "8"
     volumes:

@@ -38,7 +38,7 @@ flowchart LR
       H --> L[LLM synthesis<br/>numbered sources,<br/>citation check, refusal]
     end
     E <-->|history, locks, cache, request log| Redis[(Redis)]
-    L --> O[Ollama qwen2.5]
+    L --> O[Ollama llama3.1]
 ```
 
 | Layer | What it does | Why |
@@ -67,30 +67,65 @@ stored and `data/` is git-ignored. See [ai-engine/coverage_kb/README.md](ai-engi
 
 ## Evaluation
 
-60 questions in [ai-engine/eval/questions.jsonl](ai-engine/eval/questions.jsonl): 24 code lookups, 8 service lookups,
-20 policy questions with gold documents (and gold pages for the guides), and 8 out-of-scope questions.
+[ai-engine/eval/questions.jsonl](ai-engine/eval/questions.jsonl) has two splits:
 
-| Metric | BM25 only, LLM stubbed | Hybrid + qwen2.5 |
+- **dev** (60): 24 code lookups, 8 service lookups, 20 policy questions with gold documents (gold pages
+  for the guides) and 1-6 hand-written required facts each, and 8 out-of-scope questions. Every change
+  was developed against this split.
+- **held-out** (12 policy questions): written after the retrieval settings below were chosen, facts
+  checked against the source text, never used for tuning.
+
+Correctness means the answer contains every required fact (regex alternatives written from the gold
+page, e.g. "2 calendar days" for WISeR expedited review, "4 sessions per spinal region in a rolling
+12 months" for epidural steroid injections in Arizona) and none of the question's "must not say"
+patterns; a refusal counts as wrong. "Facts in retrieved passages" checks the passages given to the
+LLM, which separates retrieval misses from generation errors.
+
+| Llama 3.1 8B, hybrid retrieval | Without focus | With focus (default) |
 |---|---|---|
-| Route accuracy | 100% | *run `python -m eval.run_eval --llm ollama`* |
-| Code / service lookup accuracy | 100% (32/32) | |
-| Retrieval hit@1 / hit@5 / MRR | 65% / 100% / 0.79 | |
-| False refusals on answerable policy questions | 0% | |
-| Out-of-scope questions declined | 100% (8/8) | |
-| Latency p50 / p95 (engine, no LLM) | 0.7 ms / 20 ms | |
+| Route accuracy / code and service lookup accuracy (dev) | 100% / 100% | 100% / 100% |
+| Retrieval hit@1 / hit@5 / MRR (dev, first pass) | 75% / 95% / 0.83 | 75% / 95% / 0.83 |
+| Out-of-scope questions declined / false refusals (dev) | 100% / 0% | 100% / 0% |
+| Policy answers citing a source (dev) | 100% | 100% |
+| Required facts in retrieved passages: dev / held-out | 65% / 50% | **95% / 67%** |
+| Required facts in answers: dev / held-out | 71% / 47% | **86% / 60%** |
+| **Fully correct answers: dev / held-out** | 60% / 42% | **85% / 50%** |
+| Latency, code lookup p50 / p95 | 0.3 ms / 0.7 ms | 0.6 ms / 2.6 ms |
+| Latency, answers that call the LLM p50 / p95 | 1.3 s / 2.8 s | 1.8 s / 3.2 s |
 
-The refusal threshold (share of question terms found in one retrieved passage, 0.6) was
-tuned on this same set, so these numbers are optimistic; a held-out set is the next step.
+**Focus** is a second retrieval pass inside the two best documents. Before it, most wrong answers were
+retrieval misses: the right LCD ranked first, but a long LCD has dozens of similar passages and the
+one holding the numeric criteria (AHI 15-65, 12 weeks of conservative care) ranked below the others
+and was cut by the two-passages-per-document cap. Re-ranking only that document's passages against
+the question brings it back, at the cost of about 0.1 s of retrieval and a longer prompt
+(about 1,300 words of sources instead of 660). Of the variants tried on dev (more passages overall,
+neighbouring passages, in-document re-ranking, both), in-document re-ranking gave the most
+facts per word of context.
+
+The held-out gain is smaller than the dev gain, so part of the dev number is fitted to those 20
+questions. The held-out failures point at the next fixes: two questions matched the wrong path
+before retrieval ("cochlear implant" matched the *Implanted Spinal Neurostimulators* service
+category; "how old must a patient be for hypoglossal nerve stimulation" was answered as a
+prior-authorization lookup without searching the coverage criteria), the CPAP question retrieved
+local LCDs instead of NCD 240.4, and the model twice answered with the WISeR rule to an OPD
+question or the reverse. Because the held-out set has now been looked at, a new held-out set is
+needed to measure those fixes.
+
+Local run on an RTX 5070 Ti with Ollama, model loaded before timing. Gemma 4 12B, run without focus,
+answered 70% of dev questions correctly against Llama's 60%, but with a p95 of 5.6 s; Llama 3.1 8B is
+the default. The refusal threshold (share of question terms found in one retrieved passage, 0.6)
+was tuned on the dev split.
 
 ```bat
 cd ai-engine
-python -m eval.run_eval                   :: hybrid retrieval, LLM stubbed
-python -m eval.run_eval --llm ollama      :: full answers
+python -m eval.run_eval                                   :: hybrid retrieval, LLM stubbed
+python -m eval.run_eval --llm ollama --heldout            :: full answers, both splits
+python -m eval.run_eval --llm ollama --heldout --focus-docs 0   :: ablation: no second pass
 ```
 
 ## Run it
 
-**Windows, local** (Python 3.10+, Go 1.25, Redis, [Ollama](https://ollama.com) with `ollama pull qwen2.5`):
+**Windows, local** (Python 3.10+, Go 1.25, Redis, [Ollama](https://ollama.com) with `ollama pull llama3.1`):
 
 ```bat
 python -m venv venv & venv\Scripts\activate
@@ -110,13 +145,19 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8080/ask -ContentType appli
 **Docker:** build the knowledge base once (above), start Ollama on the host, then
 `docker compose up --build`.
 
+**Web UI:** open <http://localhost:8080>. The gateway serves a small chat page (plain HTML/CSS/JS
+embedded in the Go binary with `go:embed`, no build step) that calls `POST /ask`: code lookups render
+as structured cards, policy answers link each `[n]` to its source, refusals are shown as such, and
+each reply shows its route, latency and request ID. Follow-up questions share the page's session ID.
+The page is served with a strict Content-Security-Policy and inserts server text only as text nodes.
+
 ## Tests and CI
 
 | Suite | Count | Covers |
 |---|---|---|
-| `ai-engine/coverage_kb/tests` | 10 | MCD ZIP parsing, PDF code extraction (both CMS layouts), reviewed-CSV loading, effective dates, indexing, state filter |
-| `ai-engine/tests` | 32 | entity rules, every route, citation validation, refusal, follow-ups, cache, lock serialisation, history race regression, gRPC contract, health, error mapping |
-| `backend-go` | 8 | validation, per-client rate limit and `X-Forwarded-For` spoofing, request ID propagation, gRPC to HTTP mapping, health |
+| `ai-engine/coverage_kb/tests` | 11 | MCD ZIP parsing, PDF code extraction (both CMS layouts), reviewed-CSV loading, effective dates, indexing, state filter, in-document second pass |
+| `ai-engine/tests` | 37 | entity rules, every route, citation validation, refusal, follow-ups, cache, lock serialisation, history race regression, gRPC contract, health, error mapping, eval answer scoring |
+| `backend-go` | 9 | validation, per-client rate limit and `X-Forwarded-For` spoofing, request ID propagation, gRPC to HTTP mapping, health, embedded UI + CSP |
 
 GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs all three suites (Python with a Redis
 service, Go with `-race`) and checks that the generated gRPC stubs match `proto/nexus.proto`.

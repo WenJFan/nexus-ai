@@ -208,3 +208,29 @@ func TestLimiterCleanup(t *testing.T) {
 		t.Fatalf("removed %d, size %d", removed, l.Size())
 	}
 }
+
+func TestUIIsServed(t *testing.T) {
+	h := newTestRouter(&fakeEngine{}, 5)
+	for path, want := range map[string]string{
+		"/":               "text/html",
+		"/static/app.js":  "javascript",
+		"/static/app.css": "text/css",
+	} {
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, path, nil))
+		if w.Code != http.StatusOK {
+			t.Fatalf("GET %s: status %d", path, w.Code)
+		}
+		if ct := w.Header().Get("Content-Type"); !strings.Contains(ct, want) {
+			t.Errorf("GET %s: content type %q, want %q", path, ct, want)
+		}
+		if csp := w.Header().Get("Content-Security-Policy"); !strings.Contains(csp, "default-src 'self'") {
+			t.Errorf("GET %s: missing CSP, got %q", path, csp)
+		}
+	}
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/static/missing.js", nil))
+	if w.Code != http.StatusNotFound {
+		t.Errorf("missing asset: status %d, want 404", w.Code)
+	}
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus AI — Medicare prior-auth assistant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">N</div>
+      <div>
+        <div class="brand-name">Nexus AI</div>
+        <div class="brand-sub">Medicare prior-auth assistant</div>
+      </div>
+    </div>
+    <button type="button" id="new-session" class="btn-outline">+ New session</button>
+    <div class="samples">
+      <div class="label">Try asking</div>
+      <button type="button" class="sample">Does CPT 64493 need prior authorization?</button>
+      <button type="button" class="sample">Does Botox need prior authorization?</button>
+      <button type="button" class="sample">How long is an OPD provisional affirmation valid?</button>
+      <button type="button" class="sample">Does 15271 need prior auth in TX?</button>
+      <button type="button" class="sample">What is the weather in Paris tomorrow?</button>
+    </div>
+    <div class="side-foot">
+      <div><span id="health-dot" class="dot dot-unknown" aria-hidden="true"></span><span id="health-text">Checking engine…</span></div>
+      <div id="data-as-of">CMS MCD · OPD guide · WISeR guide</div>
+      <div>Not legal or billing advice.</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="bar">
+      <div class="session">Session <span id="session-id" class="mono"></span></div>
+      <label class="field">State
+        <select id="state"></select>
+      </label>
+      <label class="field">Date of service
+        <input id="dos" type="date">
+      </label>
+    </header>
+
+    <div id="thread" class="thread" aria-live="polite">
+      <div id="empty" class="empty">
+        <h1>Ask about Medicare prior authorization</h1>
+        <p>Enter a CPT/HCPCS code, a service, or a coverage-policy question. Answers come only from CMS documents and cite their sources; if the documents do not cover a question, Nexus says so.</p>
+      </div>
+    </div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <div class="composer-box">
+        <label for="question" class="sr-only">Question</label>
+        <textarea id="question" rows="2" maxlength="2000" placeholder="Ask about a CPT/HCPCS code, a service, or a coverage policy…"></textarea>
+        <button type="submit" id="send" class="btn-primary">Ask</button>
+      </div>
+      <div class="hint">Enter to send · Shift+Enter for a new line · follow-up questions keep the context of this session</div>
+    </form>
+  </main>
+</div>
+</body>
+</html>
