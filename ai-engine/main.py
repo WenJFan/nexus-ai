@@ -6,6 +6,7 @@ Environment
   NEXUS_DATA_DIR    folder holding coverage.db and chroma/ (default ../data/cms)
   OLLAMA_HOST       default http://127.0.0.1:11434
   OLLAMA_MODEL      default llama3.1
+  OLLAMA_TIMEOUT    seconds per LLM call, default 40 (an answer may take two calls)
   REDIS_HOST/PORT   default localhost:6379
 """
 from __future__ import annotations

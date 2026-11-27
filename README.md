@@ -85,15 +85,20 @@ LLM, which separates retrieval misses from generation errors.
 
 Llama 3.1 8B, hybrid retrieval; cells are dev / held-out v1 / held-out v2:
 
-| | No focus | Focus | Focus + routing fixes (current) |
-|---|---|---|---|
-| Required facts in retrieved passages | 65% / 50% / - | 95% / 67% / - | 95% / 83% / 83% |
-| Required facts in answers | 71% / 47% / - | 86% / 60% / - | 83% / 73% / 69% |
-| **Fully correct answers** | 60% / 42% / - | 85% / 50% / - | **80% / 67% / 67%** |
-| False refusals on answerable dev questions | 0% | 0% | 5% (1 of 20) |
-| Latency, answers that call the LLM p50 / p95 | 1.3 s / 2.8 s | 1.8 s / 3.2 s | 1.3 s / 3.0 s |
+| | No focus | Focus | + routing fixes | + NO_ANSWER retry, prompt (current) |
+|---|---|---|---|---|
+| Required facts in retrieved passages | 65% / 50% / - | 95% / 67% / - | 95% / 83% / 83% | 95% / 83% / 100%\* |
+| Required facts in answers | 71% / 47% / - | 86% / 60% / - | 83% / 73% / 69% | 86% / 87% / 100%\* |
+| **Fully correct answers** | 60% / 42% / - | 85% / 50% / - | 80% / 67% / **67%** | **80% / 83%** / 100%\* |
+| False refusals on answerable dev questions | 0% | 0% | 5% | 0% |
+| Latency, answers that call the LLM p50 / p95 | 1.3 s / 2.8 s | 1.8 s / 3.2 s | 1.3 s / 3.0 s | 1.2 s / 3.2 s |
 
-Unchanged across the three: route accuracy and code/service lookup accuracy 100% (dev), first-pass
+\* Held-out v2 was clean only for its first run (**67%**, bold): its failures were then read while
+making the last column's changes, two of which (service questions without a "prior auth" keyword now
+search the coverage text) fix two of its questions directly. The later 100% is reported for
+completeness, not as a generalisation result.
+
+Unchanged across all columns: route accuracy and code/service lookup accuracy 100% (dev), first-pass
 retrieval hit@1 / hit@5 / MRR 75% / 95% / 0.83 (dev), all 8 out-of-scope questions declined, every
 policy answer cites a source, code lookups under 1 ms at p50.
 
@@ -112,12 +117,25 @@ Neurostimulators*); eligibility questions ("how old", "what score", "qualifies")
 criteria instead of stopping at the prior-authorization lookup; and a question that names one
 program (OPD or WISeR) is not answered from the other program's guide.
 
-**Where it still fails** (12 wrong answers across the three splits): in 5 the passage with the answer
-was in the prompt but the model replied NO_ANSWER, so it is now too conservative with ten sources;
-3 are answers that leave out a required number the passage contains; 2 are routing misses (a
-service named without a "prior auth" or criteria keyword stops at the lookup); 2 are retrieval
-misses (the CPAP question retrieves local LCDs instead of NCD 240.4). The first group is the
-next fix.
+**NO_ANSWER retry and prompt.** With ten sources in the prompt the 8B model sometimes replied
+NO_ANSWER although the passage with the answer was there (5 of 12 wrong answers in the previous
+column). When retrieval was confident (the refusal gate passed) and the model still says NO_ANSWER,
+the engine asks once more with only the top document's passages; the prompt now also asks for the
+exact numbers the sources give. Out-of-scope questions never reach the model, and all 8 are still
+declined. A service named without a prior-auth keyword now goes to the coverage search instead of
+stopping at the lookup.
+
+**Robustness.** Answers are capped at 512 tokens and each LLM call at 40 s (`OLLAMA_TIMEOUT`), so an
+answer plus one retry fits the gateway's 90 s limit; one eval question had hung for 120 s with the
+model repeating itself. If the LLM fails or times out, the engine returns the retrieved passages with
+citations instead of an error, and does not cache that answer.
+
+**Where it still fails** (current column): 4 dev answers leave out a required fact that is in the
+passages (p05 Doppler ultrasound, p09 the seizure indication, p13 "4 sessions", p17 "urge"
+incontinence), and 2 held-out v1 questions are retrieval misses (the CPAP question retrieves local
+LCDs instead of NCD 240.4; the WISeR 45-day documentation window is not retrieved). Prompt changes
+move individual answers both ways: this round fixed p03 and p15 and lost p05 and p17, and with 20 dev
+questions one answer is 5 points.
 
 Local run on an RTX 5070 Ti with Ollama, model loaded before timing. Gemma 4 12B, run without focus,
 answered 70% of dev questions correctly against Llama's 60%, but with a p95 of 5.6 s; Llama 3.1 8B is
@@ -164,7 +182,7 @@ The page is served with a strict Content-Security-Policy and inserts server text
 | Suite | Count | Covers |
 |---|---|---|
 | `ai-engine/coverage_kb/tests` | 11 | MCD ZIP parsing, PDF code extraction (both CMS layouts), reviewed-CSV loading, effective dates, indexing, state filter, in-document second pass |
-| `ai-engine/tests` | 49 | entity rules, every route, citation validation, refusal, follow-ups, cache, lock serialisation, history race regression, gRPC contract, health, error mapping, eval answer scoring, routing fixes |
+| `ai-engine/tests` | 54 | entity rules, every route, citation validation, refusal, follow-ups, cache, lock serialisation, history race regression, gRPC contract, health, error mapping, eval answer scoring, routing fixes, NO_ANSWER retry, LLM failure fallback |
 | `backend-go` | 9 | validation, per-client rate limit and `X-Forwarded-For` spoofing, request ID propagation, gRPC to HTTP mapping, health, embedded UI + CSP |
 
 GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs all three suites (Python with a Redis

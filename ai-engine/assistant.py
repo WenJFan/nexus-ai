@@ -31,7 +31,7 @@ from entities import ABBREVS, STATES, Entities, extract, today
 
 log = logging.getLogger("nexus.assistant")
 
-PROMPT_VERSION = "pa-v2"
+PROMPT_VERSION = "pa-v3"
 MAX_QUESTION_CHARS = 2000
 WISER_STATES = ["AZ", "NJ", "OH", "OK", "TX", "WA"]
 TYPE_LABEL = {"LCD": "LCD", "ARTICLE": "Article", "NCD": "NCD", "GUIDE": "Guide"}
@@ -40,7 +40,9 @@ SYSTEM_PROMPT = """You are Nexus, an assistant for Medicare Fee-for-Service (Ori
 Rules:
 - Use ONLY the numbered sources below. Do not use outside knowledge.
 - Put source numbers after every factual sentence, like [1] or [2][3].
-- If the sources do not answer the question, reply with exactly: NO_ANSWER
+- Give the exact numbers the sources state (days, percentages, scores, counts, ages, time windows).
+- If any source answers the question, answer from it even when the other sources are unrelated.
+  Reply with exactly NO_ANSWER only if no source contains the answer.
 - Local policies (LCDs and Articles) apply only in the states of their contractor; name the policy you rely on.
 - Be concise: at most 6 sentences or bullet points. Do not give medical or legal advice."""
 
@@ -202,7 +204,10 @@ class PriorAuthAssistant:
 
             if ents.codes:
                 ans = self._answer_codes(question, ents)
-            elif cats and (ents.asks_prior_auth or not ents.asks_requirements):
+            # A service named in a prior-auth question gets the lookup; any other question about it
+            # ("can more than one region be injected?") needs the coverage text. A short follow-up
+            # that only carries the previous service over ("what about Ohio?") stays a lookup.
+            elif cats and (ents.asks_prior_auth or ("cats" in carried and not ents.asks_requirements)):
                 ans = self._answer_service(question, ents, cats)
             else:
                 ans = self._answer_policy(question, ents, cats)
@@ -240,7 +245,7 @@ class PriorAuthAssistant:
         ans.data_as_of = self.data_as_of
         if not self.store:
             return
-        if write_cache and ans.status in ("success", "no_answer"):
+        if write_cache and ans.status in ("success", "no_answer") and "llm_error" not in ans.debug:
             self.store.cache_put(write_cache, {k: v for k, v in ans.to_dict().items()
                                                if k not in ("cached", "latency_ms", "debug")})
         self.store.append_turn(session_id, question, ans.answer)
@@ -324,8 +329,11 @@ class PriorAuthAssistant:
         ans.debug["retrieved_text"] = [h["text"] for h in hits]     # what the LLM is given
         sources = [self._source(i, h) for i, h in enumerate(hits, 1)]
         facts = ans.answer if lookup_answered else ""
-        reply = self.llm.chat(self._messages(question, ents, sources, facts))
-        text, used = self._validate(reply, len(sources))
+        reply = self._chat(self._messages(question, ents, sources, facts), ans)
+        # LLM down or timed out: fall through to the quoted passages below instead of failing.
+        text, used = ("", []) if reply is None else self._validate(reply, len(sources))
+        if text is None and not used:
+            sources, text, used = self._retry_on_top_document(question, ents, hits, sources, facts, ans)
         if text is None and not used:            # model said NO_ANSWER
             if not lookup_answered:
                 ans.status = "no_answer"
@@ -340,6 +348,29 @@ class PriorAuthAssistant:
             ans.debug["fallback"] = "extractive"
         ans.citations = [{**sources[n - 1]["citation"], "index": i} for i, n in enumerate(used, 1)]
         ans.answer = (facts + "\n\n" + text).strip() if facts else text
+
+    def _chat(self, messages: list[dict], ans: Answer) -> str | None:
+        try:
+            return self.llm.chat(messages)
+        except Exception as e:
+            log.warning("LLM call failed: %s: %s", type(e).__name__, e)
+            ans.debug["llm_error"] = type(e).__name__
+            return None
+
+    def _retry_on_top_document(self, question, ents, hits, sources, facts, ans):
+        """Retrieval was confident (the gate passed) but the model said NO_ANSWER. An 8B model does this
+        more often as the prompt grows, even when the answer is in it, so ask once more with only the
+        top document's passages. Out-of-scope questions never get here: the gate stops them first."""
+        top = [h for h in hits if h["doc_key"] == hits[0]["doc_key"]][:max(self.focus_passages, 1)]
+        if len(top) == len(hits):
+            return sources, None, []
+        retry = [self._source(i, h) for i, h in enumerate(top, 1)]
+        reply = self._chat(self._messages(question, ents, retry, facts), ans)
+        text, used = (None, []) if reply is None else self._validate(reply, len(retry))
+        if text is None and not used:
+            return sources, None, []
+        ans.debug["retry"] = "top_document"
+        return retry, text, used
 
     @staticmethod
     def _other_guides(question: str) -> list[str]:

@@ -61,3 +61,58 @@ def test_search_can_exclude_documents(kb):
     q = "prior authorization request decision letter"
     assert any(h["doc_key"] == "GUIDE:OPD" for h in kb_search.search(q, k=10))
     assert all(h["doc_key"] != "GUIDE:OPD" for h in kb_search.search(q, k=10, exclude_docs=["GUIDE:OPD"]))
+
+
+def test_service_question_without_prior_auth_words_searches_policy(kb):
+    from assistant import PriorAuthAssistant as PA
+    a = PA(ScriptedLLM(default="Records must show relief after each block [1]."), db_path=kb["db"],
+           chroma_dir=kb["chroma"])
+    ans = a.ask("Can facet joint injections be repeated in the same week?", state="OH")
+    assert ans.route == "policy_search"
+    assert a.ask("Do facet joint injections need prior authorization?").route == "service_lookup"
+
+
+def test_no_answer_is_retried_on_the_top_document_only(kb):
+    from assistant import PriorAuthAssistant as PA
+    llm = ScriptedLLM(["NO_ANSWER", "Each block must give at least 80% relief [1]."])
+    a = PA(llm, db_path=kb["db"], chroma_dir=kb["chroma"])
+    ans = a.ask("What records are needed for a medial branch block?", state="OH")
+    assert ans.status == "success" and ans.debug.get("retry") == "top_document"
+    assert len(llm.calls) == 2
+    first, second = (c[1]["content"].split("Sources:", 1)[1] for c in llm.calls)
+    assert second.count("\n[") < first.count("\n[")            # fewer sources the second time
+    assert ans.citations and ans.citations[0]["index"] == 1
+
+
+def test_no_answer_twice_is_still_no_answer(kb):
+    from assistant import PriorAuthAssistant as PA
+    a = PA(ScriptedLLM(default="NO_ANSWER"), db_path=kb["db"], chroma_dir=kb["chroma"])
+    assert a.ask("What records are needed for a medial branch block?", state="OH").status == "no_answer"
+
+
+def test_follow_up_on_a_service_stays_a_lookup(kb, redis_client):
+    from assistant import PriorAuthAssistant as PA
+    from memory import SessionStore
+    a = PA(ScriptedLLM(), store=SessionStore(redis_client), db_path=kb["db"], chroma_dir=kb["chroma"])
+    assert a.ask("Do facet joint injections need prior authorization?", "s9").route == "service_lookup"
+    follow = a.ask("what about Texas?", "s9")
+    assert follow.route == "service_lookup" and "cats" in follow.debug["carried"]
+
+
+class _BrokenLLM(ScriptedLLM):
+    def chat(self, messages):
+        self.calls.append(messages)
+        raise TimeoutError("ollama timed out")
+
+
+def test_llm_failure_degrades_to_quoted_passages_and_is_not_cached(kb, redis_client):
+    from assistant import PriorAuthAssistant as PA
+    from memory import SessionStore
+    llm = _BrokenLLM()
+    a = PA(llm, store=SessionStore(redis_client), db_path=kb["db"], chroma_dir=kb["chroma"])
+    q = "What records are needed for a medial branch block?"
+    ans = a.ask(q, "s10", state="OH")
+    assert ans.status == "success" and ans.debug.get("llm_error") == "TimeoutError"
+    assert ans.answer.startswith("The most relevant passages") and ans.citations
+    again = a.ask(q, "s11", state="OH")
+    assert not again.cached and len(llm.calls) == 2         # an outage answer is not served from cache
