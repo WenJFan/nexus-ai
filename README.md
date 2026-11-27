@@ -67,13 +67,15 @@ stored and `data/` is git-ignored. See [ai-engine/coverage_kb/README.md](ai-engi
 
 ## Evaluation
 
-[ai-engine/eval/questions.jsonl](ai-engine/eval/questions.jsonl) has two splits:
+[ai-engine/eval/questions.jsonl](ai-engine/eval/questions.jsonl) has three splits:
 
 - **dev** (60): 24 code lookups, 8 service lookups, 20 policy questions with gold documents (gold pages
   for the guides) and 1-6 hand-written required facts each, and 8 out-of-scope questions. Every change
   was developed against this split.
-- **held-out** (12 policy questions): written after the retrieval settings below were chosen, facts
-  checked against the source text, never used for tuning.
+- **held-out v1** (12 policy questions): written after the retrieval focus below was chosen. Its
+  failures were then used to fix routing, so it is no longer a clean test.
+- **held-out v2** (12 policy questions): written before the routing fixes and not looked at while
+  making them. Its first result is the clean number; later changes are measured on dev.
 
 Correctness means the answer contains every required fact (regex alternatives written from the gold
 page, e.g. "2 calendar days" for WISeR expedited review, "4 sessions per spinal region in a rolling
@@ -81,17 +83,19 @@ page, e.g. "2 calendar days" for WISeR expedited review, "4 sessions per spinal 
 patterns; a refusal counts as wrong. "Facts in retrieved passages" checks the passages given to the
 LLM, which separates retrieval misses from generation errors.
 
-| Llama 3.1 8B, hybrid retrieval | Without focus | With focus (default) |
-|---|---|---|
-| Route accuracy / code and service lookup accuracy (dev) | 100% / 100% | 100% / 100% |
-| Retrieval hit@1 / hit@5 / MRR (dev, first pass) | 75% / 95% / 0.83 | 75% / 95% / 0.83 |
-| Out-of-scope questions declined / false refusals (dev) | 100% / 0% | 100% / 0% |
-| Policy answers citing a source (dev) | 100% | 100% |
-| Required facts in retrieved passages: dev / held-out | 65% / 50% | **95% / 67%** |
-| Required facts in answers: dev / held-out | 71% / 47% | **86% / 60%** |
-| **Fully correct answers: dev / held-out** | 60% / 42% | **85% / 50%** |
-| Latency, code lookup p50 / p95 | 0.3 ms / 0.7 ms | 0.6 ms / 2.6 ms |
-| Latency, answers that call the LLM p50 / p95 | 1.3 s / 2.8 s | 1.8 s / 3.2 s |
+Llama 3.1 8B, hybrid retrieval; cells are dev / held-out v1 / held-out v2:
+
+| | No focus | Focus | Focus + routing fixes (current) |
+|---|---|---|---|
+| Required facts in retrieved passages | 65% / 50% / - | 95% / 67% / - | 95% / 83% / 83% |
+| Required facts in answers | 71% / 47% / - | 86% / 60% / - | 83% / 73% / 69% |
+| **Fully correct answers** | 60% / 42% / - | 85% / 50% / - | **80% / 67% / 67%** |
+| False refusals on answerable dev questions | 0% | 0% | 5% (1 of 20) |
+| Latency, answers that call the LLM p50 / p95 | 1.3 s / 2.8 s | 1.8 s / 3.2 s | 1.3 s / 3.0 s |
+
+Unchanged across the three: route accuracy and code/service lookup accuracy 100% (dev), first-pass
+retrieval hit@1 / hit@5 / MRR 75% / 95% / 0.83 (dev), all 8 out-of-scope questions declined, every
+policy answer cites a source, code lookups under 1 ms at p50.
 
 **Focus** is a second retrieval pass inside the two best documents. Before it, most wrong answers were
 retrieval misses: the right LCD ranked first, but a long LCD has dozens of similar passages and the
@@ -102,19 +106,23 @@ the question brings it back, at the cost of about 0.1 s of retrieval and a longe
 neighbouring passages, in-document re-ranking, both), in-document re-ranking gave the most
 facts per word of context.
 
-The held-out gain is smaller than the dev gain, so part of the dev number is fitted to those 20
-questions. The held-out failures point at the next fixes: two questions matched the wrong path
-before retrieval ("cochlear implant" matched the *Implanted Spinal Neurostimulators* service
-category; "how old must a patient be for hypoglossal nerve stimulation" was answered as a
-prior-authorization lookup without searching the coverage criteria), the CPAP question retrieved
-local LCDs instead of NCD 240.4, and the model twice answered with the WISeR rule to an OPD
-question or the reverse. Because the held-out set has now been looked at, a new held-out set is
-needed to measure those fixes.
+**Routing fixes**, from the held-out v1 failures: a service category now needs a match on a word that
+names the procedure, not only on context words ("cochlear implant" had matched *Implanted Spinal
+Neurostimulators*); eligibility questions ("how old", "what score", "qualifies") search the coverage
+criteria instead of stopping at the prior-authorization lookup; and a question that names one
+program (OPD or WISeR) is not answered from the other program's guide.
+
+**Where it still fails** (12 wrong answers across the three splits): in 5 the passage with the answer
+was in the prompt but the model replied NO_ANSWER, so it is now too conservative with ten sources;
+3 are answers that leave out a required number the passage contains; 2 are routing misses (a
+service named without a "prior auth" or criteria keyword stops at the lookup); 2 are retrieval
+misses (the CPAP question retrieves local LCDs instead of NCD 240.4). The first group is the
+next fix.
 
 Local run on an RTX 5070 Ti with Ollama, model loaded before timing. Gemma 4 12B, run without focus,
 answered 70% of dev questions correctly against Llama's 60%, but with a p95 of 5.6 s; Llama 3.1 8B is
 the default. The refusal threshold (share of question terms found in one retrieved passage, 0.6)
-was tuned on the dev split.
+was tuned on the dev split. Twelve-question held-out sets are small: one question is 8 points.
 
 ```bat
 cd ai-engine
@@ -156,7 +164,7 @@ The page is served with a strict Content-Security-Policy and inserts server text
 | Suite | Count | Covers |
 |---|---|---|
 | `ai-engine/coverage_kb/tests` | 11 | MCD ZIP parsing, PDF code extraction (both CMS layouts), reviewed-CSV loading, effective dates, indexing, state filter, in-document second pass |
-| `ai-engine/tests` | 37 | entity rules, every route, citation validation, refusal, follow-ups, cache, lock serialisation, history race regression, gRPC contract, health, error mapping, eval answer scoring |
+| `ai-engine/tests` | 49 | entity rules, every route, citation validation, refusal, follow-ups, cache, lock serialisation, history race regression, gRPC contract, health, error mapping, eval answer scoring, routing fixes |
 | `backend-go` | 9 | validation, per-client rate limit and `X-Forwarded-For` spoofing, request ID propagation, gRPC to HTTP mapping, health, embedded UI + CSP |
 
 GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs all three suites (Python with a Redis

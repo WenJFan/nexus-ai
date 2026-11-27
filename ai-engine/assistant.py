@@ -31,7 +31,7 @@ from entities import ABBREVS, STATES, Entities, extract, today
 
 log = logging.getLogger("nexus.assistant")
 
-PROMPT_VERSION = "pa-v1"
+PROMPT_VERSION = "pa-v2"
 MAX_QUESTION_CHARS = 2000
 WISER_STATES = ["AZ", "NJ", "OH", "OK", "TX", "WA"]
 TYPE_LABEL = {"LCD": "LCD", "ARTICLE": "Article", "NCD": "NCD", "GUIDE": "Guide"}
@@ -55,6 +55,17 @@ GENERIC = {"and", "related", "services", "service", "the", "for", "with", "treat
            "healing", "management", "pain", "excision", "tissue", "repair", "removal", "induced", "devices",
            "control", "diagnosis", "disc", "excess", "skin", "subcutaneous", "extremity", "extremities", "wound",
            "wounds", "lcd", "ncd", "percutaneous", "fracture", "compression", "for"}
+
+# Words in category titles that describe a body site, device type or condition rather than the
+# procedure itself. A question must share at least one other word with a category to match it:
+# "cochlear implant" is not "Implanted Spinal Neurostimulators", "CPAP for obstructive sleep apnea"
+# is not "Hypoglossal Nerve Stimulation for ... Obstructive Sleep Apnea".
+CONTEXT_WORDS = {"implanted", "spinal", "joint", "intervention", "device", "diagnosi", "obstructive", "sleep",
+                 "apnea", "urinary", "incontinence", "knee", "cervical", "ablation", "percutaneou", "exces",
+                 "subcutaneou", "extremitie", "lesion", "tract"}
+# Which operational guide a question is about, when it names one.
+_PROGRAM_RE = {"OPD": re.compile(r"(?i)\bOPD\b|hospital outpatient"),
+               "WISER": re.compile(r"(?i)\bWISeR\b")}
 
 
 @dataclass
@@ -148,9 +159,10 @@ class PriorAuthAssistant:
         words = [w for w in words if len(w) >= 3 and w not in _STATE_WORDS]
         scored = []
         for c in self.categories:
-            score = sum(any(_word_match(q, w) for q in words) for w in c["words"])
-            if score:
-                scored.append((score, c))
+            matched = {w for w in c["words"] if any(_word_match(q, w) for q in words)}
+            anchors = (c["words"] - CONTEXT_WORDS) or c["words"]
+            if matched & anchors:
+                scored.append((len(matched), c))
         if not scored:
             return []
         best = max(s for s, _ in scored)
@@ -288,7 +300,7 @@ class PriorAuthAssistant:
         hits = kb.search(question, k=self.k, state=ents.state, doc_keys=doc_keys) if doc_keys else []
         scoped = bool(hits)
         if not hits:
-            hits = kb.search(question, k=self.k, state=ents.state)
+            hits = kb.search(question, k=self.k, state=ents.state, exclude_docs=self._other_guides(question))
         coverage, best = self._confidence(question, hits)
         ans.debug.update(retrieved=[h["doc_key"] for h in hits], retrieved_sections=[h["section"] for h in hits],
                          coverage=round(coverage, 2),
@@ -328,6 +340,13 @@ class PriorAuthAssistant:
             ans.debug["fallback"] = "extractive"
         ans.citations = [{**sources[n - 1]["citation"], "index": i} for i, n in enumerate(used, 1)]
         ans.answer = (facts + "\n\n" + text).strip() if facts else text
+
+    @staticmethod
+    def _other_guides(question: str) -> list[str]:
+        """A question that names one program should not be answered from the other program's guide:
+        OPD and WISeR use different clocks (2 business vs 2 calendar days for expedited review)."""
+        named = [p for p, rx in _PROGRAM_RE.items() if rx.search(question)]
+        return [f"GUIDE:{p}" for p in _PROGRAM_RE if p not in named] if len(named) == 1 else []
 
     def _confidence(self, question: str, hits: list[dict]) -> tuple[float, float | None]:
         terms = {_stem(t) for t in query_terms(question)

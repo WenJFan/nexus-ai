@@ -79,7 +79,8 @@ class CoverageSearch:
             self._last_query = (query, self.embedder.embed_query(query))
         return self._last_query[1]
 
-    def _allowed(self, chunk_ids: list[str], state: str | None, doc_types: list[str] | None) -> set[str]:
+    def _allowed(self, chunk_ids: list[str], state: str | None, doc_types: list[str] | None,
+                 exclude_docs: list[str] | None = None) -> set[str]:
         if not chunk_ids:
             return set()
         ph = ",".join("?" * len(chunk_ids))
@@ -88,6 +89,9 @@ class CoverageSearch:
         if doc_types:
             sql += f" AND d.doc_type IN ({','.join('?' * len(doc_types))})"
             params += doc_types
+        if exclude_docs:
+            sql += f" AND d.doc_key NOT IN ({','.join('?' * len(exclude_docs))})"
+            params += list(exclude_docs)
         if state:
             # National docs always apply; local docs only where their MAC covers the state;
             # local docs with no state data are kept rather than silently dropped.
@@ -100,10 +104,10 @@ class CoverageSearch:
     # -- public API -----------------------------------------------------------
     def search(self, query: str, k: int = 5, state: str | None = None, doc_types: list[str] | None = None,
                candidates: int = 50, max_per_doc: int = 2, doc_keys: list[str] | None = None,
-               qvec: list[float] | None = None) -> list[dict]:
+               qvec: list[float] | None = None, exclude_docs: list[str] | None = None) -> list[dict]:
         kw = self._keyword(query, candidates, doc_keys)
         dn, dist = self._dense(query, candidates, doc_keys, qvec)
-        allowed = self._allowed(list(dict.fromkeys(kw + dn)), state, doc_types)
+        allowed = self._allowed(list(dict.fromkeys(kw + dn)), state, doc_types, exclude_docs)
         scores: dict[str, float] = {}
         for ranked in (kw, dn):
             ranked = [c for c in ranked if c in allowed]

@@ -23,10 +23,11 @@ Metrics
                                --llm ollama (the stub does not write answers).
   latency p50 / p95
 
-Splits
-  dev       the 60 questions every change was developed against
-  heldout   12 policy questions written after the retrieval settings were chosen (--heldout);
-            report them, never tune on them
+Splits (--heldout runs the last two as well)
+  dev         the 60 questions every change was developed against
+  heldout_v1  12 policy questions written after the retrieval focus was chosen; their failures were
+              then used to fix routing and program scoping, so they are no longer a clean test
+  heldout     12 policy questions written before those fixes and not looked at while making them
 
 Usage (from Nexus-AI/ai-engine):
     python -m eval.run_eval
@@ -188,6 +189,7 @@ def run(args) -> dict:
 
     pol = [r for r in rows if r["type"] == "policy" and r["split"] == "dev"]
     held = [r for r in rows if r["type"] == "policy" and r["split"] == "heldout"]
+    held_v1 = [r for r in rows if r["type"] == "policy" and r["split"] == "heldout_v1"]
     dev_rows = [r for r in rows if r["split"] == "dev"]
     lat = sorted(r["latency_ms"] for r in dev_rows)
 
@@ -222,6 +224,7 @@ def run(args) -> dict:
             "n": len(llm_lat := [r["latency_ms"] for r in rows if r["llm_called"]]),
             "p50": pctl(llm_lat, 0.5), "p95": pctl(llm_lat, 0.95)},
         "data_as_of": assistant.data_as_of,
+        "heldout_v1_policy": answer_metrics(held_v1) if held_v1 else None,
         "heldout_policy": answer_metrics(held) if held else None,
     }
     return {"summary": summary, "rows": rows}
@@ -241,7 +244,7 @@ def main(argv=None):
     ap.add_argument("--focus-docs", type=int, default=2, help="second-pass documents (0 = off)")
     ap.add_argument("--focus-passages", type=int, default=5)
     ap.add_argument("--heldout", action="store_true",
-                    help="also run the held-out policy questions (written after tuning; report, do not tune on them)")
+                    help="also run the held-out policy questions (report them, do not tune on them)")
     args = ap.parse_args(argv)
     res = run(args)
     args.out.write_text(json.dumps(res, indent=2), encoding="utf-8")

@@ -40,7 +40,9 @@ _PA_RE = re.compile(r"(?i)\b(prior[- ]?auth\w*|pre-?auth\w*|authoriz\w*|pre-?pay
 _REQ_RE = re.compile(r"(?i)\b(document\w*|criteria|criterion|requirements?|what (?:is|are) required|"
                      r"medical(?:ly)? necess\w*|cover(?:ed|age)?|"
                      r"indicat\w*|limit\w*|submit\w*|records?|evidence|eligib\w*|condition\w*|frequency|how many|"
-                     r"how often|when is|what (?:is|are) needed|timeframe|days?)\b")
+                     r"how often|when is|what (?:is|are) needed|timeframe|days?|"
+                     # eligibility thresholds asked without the word "criteria"
+                     r"how old|age|qualif\w*|candidates?|score|tests?|results?|threshold|minimum|maximum|must)\b")
 _DATE_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2}|\d{1,2}/\d{1,2}/\d{4})\b")
 
 
