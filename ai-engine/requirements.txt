@@ -1,0 +1,9 @@
+# Nexus AI engine (Python 3.10+)
+grpcio==1.76.0
+grpcio-health-checking==1.76.0
+protobuf==6.33.4
+chromadb==1.4.1
+ollama==0.6.1
+redis==7.1.0
+beautifulsoup4>=4.12
+pdfplumber>=0.11

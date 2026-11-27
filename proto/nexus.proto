@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package nexus;
+
+option go_package = "./nexus";
+
+// Medicare prior-authorization & coverage assistant.
+service InferenceService {
+  rpc Predict (InferenceRequest) returns (InferenceResponse);
+}
+
+message InferenceRequest {
+  string question = 1;
+  string session_id = 2;
+  string state = 3;            // optional two-letter state; overrides the question
+  string date_of_service = 4;  // optional YYYY-MM-DD; default today
+  string request_id = 5;       // set by the gateway for log correlation
+}
+
+message Citation {
+  int32 index = 1;             // number used in the answer text, e.g. [1]
+  string doc_id = 2;           // "LCD L38773", "NCD 160.18", "Guide OPD"
+  string title = 3;
+  string section = 4;
+  string url = 5;
+  string effective_date = 6;
+}
+
+message CodeFinding {
+  string code = 1;             // empty for a service-category finding
+  string program = 2;          // OPD | WISER
+  string role = 3;             // primary | associated
+  string category = 4;
+  string policy_refs = 5;      // governing NCD/LCD named by CMS
+  bool requires_prior_auth = 6;
+  string applies_in_state = 7; // yes | no | unknown
+  bool in_effect = 8;
+  string source = 9;           // document and page
+}
+
+message InferenceResponse {
+  string answer = 1;
+  string context = 2;          // kept for older clients: comma-separated cited document ids
+  string status = 3;           // success | no_answer | busy | invalid | error
+  repeated Citation citations = 4;
+  repeated CodeFinding code_findings = 5;
+  string route = 6;            // code_lookup | service_lookup | policy_search
+  bool cached = 7;
+  int64 latency_ms = 8;
+  string state = 9;
+  string data_as_of = 10;
+  string request_id = 11;
+}

@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+reportlab>=4
+grpcio-tools==1.76.0

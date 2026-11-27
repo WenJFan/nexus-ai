@@ -1,0 +1,8 @@
+# Coverage knowledge base (Medicare prior-authorization assistant)
+chromadb==1.4.1          # same version as the rest of Nexus AI
+beautifulsoup4>=4.12     # MCD text fields are HTML
+pdfplumber>=0.11         # CMS code lists and guides are PDFs
+pytest>=8
+reportlab>=4         # tests only: builds small CMS-style PDFs
+# Optional, better retrieval than the default MiniLM model (pulls in PyTorch):
+# sentence-transformers>=3.0

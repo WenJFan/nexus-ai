@@ -1,0 +1,4 @@
+# Python dependencies live with the engine:
+#   pip install -r ai-engine/requirements-dev.txt     (engine + tests + proto tools)
+#   pip install -r ai-engine/requirements.txt         (engine only)
+-r ai-engine/requirements-dev.txt

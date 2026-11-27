@@ -1,0 +1,53 @@
+# Nexus AI: Go gateway -> Python engine (gRPC) -> Redis, ChromaDB/SQLite on disk, Ollama on the host.
+#
+# Before `docker compose up --build`:
+#   1. build the knowledge base once (ai-engine/coverage_kb/build_all.bat) -> data/cms/
+#   2. run Ollama on the host with the model pulled:  ollama pull qwen2.5
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  ai-engine:
+    build: ./ai-engine
+    environment:
+      REDIS_HOST: redis
+      OLLAMA_HOST: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5}
+      NEXUS_DATA_DIR: /data/cms
+      NEXUS_WORKERS: "8"
+    volumes:
+      - ./data/cms:/data/cms
+      - model-cache:/root/.cache          # embedding model downloaded on first start
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  gateway:
+    build: ./backend-go
+    ports:
+      - "8080:8080"
+    environment:
+      AI_ENGINE_URL: ai-engine:50051
+      RATE_LIMIT_RPS: "2"
+      RATE_LIMIT_BURST: "5"
+      REQUEST_TIMEOUT: 90s
+    depends_on:
+      ai-engine:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  model-cache:
